@@ -10,7 +10,6 @@ const DOCS_MANIFEST = [
       { title: 'Privacy Policy',      slug: 'privacy-policy' },
       { title: 'Terms of Service',    slug: 'terms-of-service' },
       { title: 'Data Protection',     slug: 'data-protection' },
-      { title: 'Data Safety',         slug: 'data-safety' },
     ]
   }
 ];
