@@ -286,7 +286,7 @@ function generate404Page() {
       font-size: 6rem;
       font-weight: 800;
       letter-spacing: -0.04em;
-      background: linear-gradient(135deg, var(--clr-brand-400), var(--clr-accent-400));
+      background: linear-gradient(135deg, var(--clr-emerald-400), var(--clr-cyan-400));
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;

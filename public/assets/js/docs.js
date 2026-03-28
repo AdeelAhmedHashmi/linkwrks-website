@@ -10,6 +10,7 @@ const DOCS_MANIFEST = [
       { title: 'Privacy Policy',      slug: 'privacy-policy' },
       { title: 'Terms of Service',    slug: 'terms-of-service' },
       { title: 'Data Protection',     slug: 'data-protection' },
+      { title: 'Data Safety',         slug: 'data-safety' },
     ]
   }
 ];
@@ -211,48 +212,45 @@ async function loadDoc(slug, title) {
   const breadcrumbSlug = document.getElementById('breadcrumb-slug');
   if (!contentEl) return;
 
-  // Show skeleton
-  contentEl.innerHTML = renderSkeleton();
-
   if (breadcrumbSlug) breadcrumbSlug.textContent = title;
 
-  // Check cache
+  // Smooth fade out
+  contentEl.style.transition = 'opacity 150ms ease-out, transform 150ms ease-out';
+  contentEl.style.opacity = '0';
+  contentEl.style.transform = 'translateY(4px)';
+
+  let rendered;
   if (docCache.has(slug)) {
-    contentEl.innerHTML = docCache.get(slug);
-    return;
+    rendered = docCache.get(slug);
+  } else {
+    try {
+      const response = await fetch(`/docs/${slug}.md`);
+      if (!response.ok) throw new Error(`${response.status}`);
+
+      const text = await response.text();
+      rendered = `<div class="docs-body">${parseMarkdown(text)}</div>`;
+      docCache.set(slug, rendered);
+    } catch (err) {
+      rendered = `
+        <div class="docs-body">
+          <h1>Document Not Found</h1>
+          <p>The document <code>${slug}</code> could not be loaded. Please check the URL or try another section.</p>
+        </div>
+      `;
+    }
   }
 
-  try {
-    const response = await fetch(`/docs/${slug}.md`);
-    if (!response.ok) throw new Error(`${response.status}`);
-
-    const text = await response.text();
-    const rendered = `<div class="docs-body">${parseMarkdown(text)}</div>`;
-    docCache.set(slug, rendered);
+  // Swap content after fade out completes
+  setTimeout(() => {
     contentEl.innerHTML = rendered;
-  } catch (err) {
-    contentEl.innerHTML = `
-      <div class="docs-body">
-        <h1>Document Not Found</h1>
-        <p>The document <code>${slug}</code> could not be loaded. Please check the URL or try another section.</p>
-      </div>
-    `;
-  }
-}
-
-function renderSkeleton() {
-  return `
-    <div class="docs-loading">
-      <div class="skeleton" style="height:48px;width:60%;margin-bottom:1rem;"></div>
-      <div class="skeleton" style="height:16px;width:100%;margin-bottom:0.5rem;"></div>
-      <div class="skeleton" style="height:16px;width:90%;margin-bottom:0.5rem;"></div>
-      <div class="skeleton" style="height:16px;width:95%;margin-bottom:2rem;"></div>
-      <div class="skeleton" style="height:32px;width:40%;margin-bottom:1rem;"></div>
-      <div class="skeleton" style="height:16px;width:100%;margin-bottom:0.5rem;"></div>
-      <div class="skeleton" style="height:16px;width:85%;margin-bottom:0.5rem;"></div>
-      <div class="skeleton" style="height:16px;width:92%;"></div>
-    </div>
-  `;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    
+    // Smooth fade in
+    requestAnimationFrame(() => {
+      contentEl.style.opacity = '1';
+      contentEl.style.transform = 'translateY(0)';
+    });
+  }, 150);
 }
 
 /* ── Filter / Search ─────────────────────────────────────── */
