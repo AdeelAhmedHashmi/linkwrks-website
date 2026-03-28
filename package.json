@@ -1,11 +1,11 @@
 {
-  "name": "linkwrks-website",
+  "name": "linkwrks",
   "version": "1.0.0",
   "description": "LinkWrks \u2014 Pakistan's premier verified freelance marketplace. Production SaaS website powered cleanly by Cloudflare Pages.",
   "private": true,
   "scripts": {
     "dev": "wrangler pages dev ./public --port 8788",
-    "deploy": "wrangler pages deploy ./public --project-name linkwrks-website",
+    "deploy": "wrangler pages deploy ./public --project-name linkwrks",
     "build": "echo 'No build step required \u2014 static site'"
   },
   "devDependencies": {
