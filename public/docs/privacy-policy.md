@@ -13,7 +13,7 @@ We are committed to protecting your privacy and ensuring transparency in our dat
 - Professional information (skills, experience, education, certifications)
 - Profile media (photos, videos, portfolio samples)
 - Location data for service matching and verification
-- Payment preferences and billing information
+- Project preferences and collaboration metadata
 
 ### Platform Activity Data
 - Job applications, proposals, and project communications
@@ -30,7 +30,7 @@ We are committed to protecting your privacy and ensuring transparency in our dat
 ## Data Usage and Processing
 
 ### Service Provision
-We process your information to provide core platform services including account management, professional matching, project facilitation, secure communications, and payment processing.
+We process your information to provide core platform services including account management, professional matching, project facilitation, secure communications.
 
 ### Security and Verification
 Personal data is used to verify user identities, prevent fraudulent activities, maintain platform security, and ensure compliance with applicable regulations and industry standards.

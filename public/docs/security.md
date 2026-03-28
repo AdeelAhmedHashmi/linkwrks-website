@@ -1,6 +1,6 @@
 # Security Practices
 
-LinkWrks is built with security as a core principle across the entire platform — from account creation to payment release. This document outlines the key security practices we employ and what you can do to keep your account safe.
+LinkWrks is built with security as a core principle across the entire platform — from account creation to final project delivery. This document outlines the key security practices we employ and what you can do to keep your account safe.
 
 ## Platform Security Architecture
 
@@ -32,7 +32,7 @@ Permissions-Policy: camera=(), microphone=(), geolocation=()
 | Data at rest (database) | AES-256 (Firebase Encryption) |
 | Message content | End-to-end encryption (E2EE) |
 | Passwords | bcrypt, cost factor 12 |
-| Payment data | Tokenized via PCI-DSS processor |
+| Connections | End-to-end encrypted messaging |
 
 ### Authentication
 
@@ -58,14 +58,14 @@ Your password should be:
 3. Scan the QR code and verify
 4. Store your backup codes securely — these recover access if your device is lost
 
-> 2FA is **mandatory** for contract signing and payment withdrawals even if not enabled for login.
+> 2FA is **mandatory** for signing legally binding contracts.
 
 ### Recognize Phishing
 
 LinkWrks will **never**:
 - Ask for your password via email or chat
 - Ask you to click a login link from a social media message
-- Request payment outside the Platform
+- Direct users outside the platform for file sharing
 
 If you receive a suspicious message claiming to be from LinkWrks, report it to **security@linkwrks.com**.
 
@@ -73,25 +73,25 @@ If you receive a suspicious message claiming to be from LinkWrks, report it to *
 
 An up-to-date email and phone number ensures you can always recover your account and receive security alerts.
 
-## Secure Payments
+## Secure Milestone Tracking
 
-### Escrow System
+### Project Traceability
 
-All project payments flow through an escrow system:
+All project phases flow through a transparent tracking system:
 
-1. Client funds escrow before work begins
-2. Funds are held securely by our payment processor
+1. Milestones and scope are securely logged
+2. Deliverables are submitted through the platform
 3. Funds release **only** when a milestone is approved or via dispute resolution
-4. Professionals never receive payment from clients directly — always via the platform
+4. Real-time updates restrict any unauthorized changes to agreed scope
 
-**Never accept off-platform payments.** Doing so voids our protections and violates your agreement with LinkWrks.
+**Always use built-in milestones.** Going off-platform limits our ability to mediate disputes.
 
 ### Fraud Signals
 
 Our fraud detection system monitors for:
 - Unusual login locations or device changes
 - Rapid bid submissions from new accounts
-- Payment velocity anomalies
+- Unusual mass contract generation
 - Account takeover patterns
 
 Suspicious activity triggers an automatic account hold and user notification.

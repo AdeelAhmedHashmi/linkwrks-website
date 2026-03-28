@@ -34,8 +34,8 @@ After email verification, you'll be prompted to complete your profile.
 |-------|----------|-------|
 | Company name | Optional | Displayed on project posts |
 | Profile photo or logo | Yes | |
-| Country | Yes | For tax and payment purposes |
-| Payment method | Yes (before posting) | Credit/debit card or bank transfer |
+| Country | Yes | For compliance and legal jurisdictions |
+| Company Name | Yes (for clients) | For verified contract creation |
 
 ## Step 3: Identity Verification
 
@@ -65,7 +65,7 @@ We strongly recommend enabling 2FA:
 2. Choose your method: **Authenticator App** (recommended) or **SMS**
 3. Follow the setup wizard
 
-2FA is mandatory for all financial actions (contract signing, payment withdrawal).
+2FA is mandatory for all contract signings.
 
 ## Step 5: Configure Notifications
 
@@ -74,7 +74,7 @@ Customize what you get notified about in **Settings → Notifications**:
 - Contract offers and updates
 - Message notifications
 - Milestone approvals
-- Payment events
+- Milestone approvals
 - Platform announcements
 
 ## Troubleshooting

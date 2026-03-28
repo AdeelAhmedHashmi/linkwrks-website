@@ -10,7 +10,7 @@ Unlike general freelance platforms, LinkWrks:
 
 - **Verifies identities** through the Special Communications Organization (SCO)
 - **Connects STP residents** — professionals physically operating in tech parks in Muzaffarabad, Rawalakot, Gilgit, and other regions
-- **Enforces structured contracts** with milestone-based payments and revision workflows
+- **Enforces structured contracts** with traceable milestones and revision workflows
 - **Provides all collaboration tools in one place** — chat, video, file sharing, and AI assistance
 
 ## Who is LinkWrks for?
@@ -27,10 +27,10 @@ Unlike general freelance platforms, LinkWrks:
 Your skills, now discoverable to clients worldwide — with the credibility of SCO-backed verification behind every profile.
 
 ### 🛡️ Trust by Design
-Every professional profile undergoes verification before becoming discoverable. Contracts, payments, and communications are secured at every layer.
+Every professional profile undergoes verification before becoming discoverable. Contracts, deliverables, and communications are secured at every layer.
 
 ### 🛠️ End-to-End Tooling
-From first contact to final payment, everything happens in one platform — no email threads, no external tools, no payment risk.
+From first contact to final deliverable, everything happens in one platform — no email threads, no external tools, complete transparency on milestones.
 
 ## Platform Architecture
 

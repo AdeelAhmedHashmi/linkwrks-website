@@ -52,17 +52,10 @@ While we strive to maintain continuous service availability, we do not guarantee
 - Misrepresenting identity, qualifications, or business relationships
 - Engaging in fraudulent, deceptive, or misleading practices
 - Harassing, discriminating against, or abusing other users
-- Attempting to circumvent platform security or payment systems
+- Attempting to circumvent platform security controls
 - Posting inappropriate, offensive, or illegal content
 - Violating intellectual property rights or confidentiality agreements
 
-## Payment Terms
-
-### Current Payment Structure
-LinkWrks currently operates without integrated payment processing. Users are responsible for arranging payment methods and terms directly with their counterparts.
-
-### Future Payment Integration
-When payment processing services are implemented, all fees, terms, and conditions will be clearly disclosed and communicated to users prior to implementation.
 
 ## Intellectual Property
 Users retain ownership of their original work and content. By using the platform, you grant LinkWrks necessary rights to display and distribute your content for service provision purposes.

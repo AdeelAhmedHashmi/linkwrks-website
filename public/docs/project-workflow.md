@@ -1,6 +1,6 @@
 # Project Workflow
 
-This guide explains the complete lifecycle of a project on LinkWrks — from posting and discovery through to delivery and payment.
+This guide explains the complete lifecycle of a project on LinkWrks — from posting and discovery through to delivery.
 
 ## Overview
 
@@ -8,7 +8,7 @@ A LinkWrks project follows this lifecycle:
 
 ```
 Client posts brief → Professionals bid → Client awards contract
-→ Milestones defined → Work submitted → Review & approval → Payment released
+→ Milestones defined → Work submitted → Review & approval → Next milestone
 ```
 
 ## For Clients: Posting a Project
@@ -35,7 +35,7 @@ Once your project is live:
 
 1. Select your preferred professional
 2. Review the milestone breakdown they propose (or define your own)
-3. Fund the first milestone in escrow
+3. Approve and activate the first milestone
 4. The contract becomes active
 
 ## For Professionals: Bidding on Projects
@@ -58,17 +58,17 @@ A strong bid includes:
 
 ## Milestone Workflow
 
-Milestones are the unit of work and payment on LinkWrks.
+Milestones divide your project into clear, tracked phases of work.
 
 ### Milestone States
 
 | State | Description |
 |-------|-------------|
 | `pending` | Defined but not yet funded by client |
-| `active` | Client has funded escrow; work in progress |
+| `active` | Client has activated the phase; work in progress |
 | `submitted` | Professional has submitted deliverables |
 | `in_revision` | Client requested changes |
-| `approved` | Client approved; payment triggered |
+| `approved` | Client approved the deliverables |
 | `disputed` | Escalated to Resolution Centre |
 
 ### Submitting a Milestone
@@ -81,7 +81,7 @@ Milestones are the unit of work and payment on LinkWrks.
 ### Client Review
 
 - Client has **5 calendar days** to approve or request revisions
-- After 5 days with no action, the milestone is **auto-approved** and payment released
+- After 5 days with no action, the milestone is **auto-approved** and Next milestone
 - Revision requests must specify what needs changing
 
 ### Revisions
@@ -97,7 +97,7 @@ When all milestones are approved:
 1. Both parties receive a completion notification
 2. Client is invited to leave a rating and testimonial
 3. Professional's reputation score is updated
-4. Final payment is released from escrow to the professional
+4. The final deliverables are accepted and contract is complete
 
 ## Dispute Resolution
 
@@ -105,7 +105,7 @@ If a milestone is disputed:
 1. Either party escalates from the milestone view
 2. Both parties submit evidence within 5 business days
 3. LinkWrks Resolution Centre reviews and makes a binding decision
-4. Escrow is released according to the decision
+4. Contract is adjusted or terminated according to the decision
 
 ---
 
