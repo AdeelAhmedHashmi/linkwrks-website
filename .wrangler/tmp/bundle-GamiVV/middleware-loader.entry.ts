@@ -3,12 +3,12 @@
 // export dynamically through wrangler, or we can potentially let users directly
 // add them as a sort of "plugin" system.
 
-import ENTRY, { __INTERNAL_WRANGLER_MIDDLEWARE__ } from "H:\\2026_flutter_project\\backend\\linkwrks_website\\.wrangler\\tmp\\bundle-nrUlPE\\middleware-insertion-facade.js";
+import ENTRY, { __INTERNAL_WRANGLER_MIDDLEWARE__ } from "H:\\2026_flutter_project\\backend\\linkwrks_website\\.wrangler\\tmp\\bundle-GamiVV\\middleware-insertion-facade.js";
 import { __facade_invoke__, __facade_register__, Dispatcher } from "H:\\2026_flutter_project\\backend\\linkwrks_website\\node_modules\\wrangler\\templates\\middleware\\common.ts";
-import type { WorkerEntrypointConstructor } from "H:\\2026_flutter_project\\backend\\linkwrks_website\\.wrangler\\tmp\\bundle-nrUlPE\\middleware-insertion-facade.js";
+import type { WorkerEntrypointConstructor } from "H:\\2026_flutter_project\\backend\\linkwrks_website\\.wrangler\\tmp\\bundle-GamiVV\\middleware-insertion-facade.js";
 
 // Preserve all the exports from the worker
-export * from "H:\\2026_flutter_project\\backend\\linkwrks_website\\.wrangler\\tmp\\bundle-nrUlPE\\middleware-insertion-facade.js";
+export * from "H:\\2026_flutter_project\\backend\\linkwrks_website\\.wrangler\\tmp\\bundle-GamiVV\\middleware-insertion-facade.js";
 
 class __Facade_ScheduledController__ implements ScheduledController {
 	readonly #noRetry: ScheduledController["noRetry"];

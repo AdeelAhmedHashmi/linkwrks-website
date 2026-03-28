@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 Not Found — LinkWrks</title>
+  
+  <meta name="description" content="The page you're looking for doesn't exist on LinkWrks." />
+  <meta name="theme-color" content="#030712" />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+
+  <style>
+    .error-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: var(--sp-8);
+      background-color: var(--clr-surface);
+      background-image: var(--gradient-bg);
+    }
+    .error-page__code {
+      font-size: clamp(4rem, 10vw, 8rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      background: linear-gradient(135deg, var(--clr-emerald-400), var(--clr-cyan-400));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .error-page__msg {
+      font-size: 1.25rem;
+      color: var(--clr-text-muted);
+      margin-bottom: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="error-page">
+    <div>
+      <div class="error-page__code">404</div>
+      <p class="error-page__msg">The page you're looking for doesn't exist.</p>
+      <a href="/" class="btn btn--primary">Go Home</a>
+    </div>
+  </div>
+</body>
+</html>
