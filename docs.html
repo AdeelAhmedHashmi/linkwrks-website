@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="LinkWrks Documentation — Guides, API reference, and platform documentation for developers and professionals." />
+  <title>Docs — LinkWrks</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%236366f1'/><text x='50%' y='58%' font-family='Inter,sans-serif' font-size='16' font-weight='800' fill='white' text-anchor='middle' dominant-baseline='middle'>L</text></svg>" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar is-scrolled" id="navbar" role="banner">
+    <div class="container">
+      <div class="navbar__inner">
+        <a href="/" class="navbar__logo" aria-label="LinkWrks Home">
+          <div class="navbar__logo-mark" aria-hidden="true">L</div>
+          LinkWrks
+        </a>
+        <nav class="navbar__nav" aria-label="Primary">
+          <a href="/#features"   class="navbar__link">Features</a>
+          <a href="/#platform"   class="navbar__link">Platform</a>
+          <a href="docs.html"    class="navbar__link" style="color:var(--clr-text)">Docs</a>
+        </nav>
+        <div class="navbar__actions">
+          <a href="#" class="btn btn--ghost btn--sm">Sign In</a>
+          <a href="/#cta" class="btn btn--primary btn--sm">Get Started</a>
+        </div>
+        <button class="navbar__hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+          <span class="navbar__hamburger-line"></span>
+          <span class="navbar__hamburger-line"></span>
+          <span class="navbar__hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="docs-layout">
+
+    <!-- Sidebar toggle (mobile) -->
+    <div style="padding:var(--sp-4) var(--sp-6); border-bottom:1px solid var(--clr-border); display:none" id="mobile-toggle-wrap">
+      <button class="docs-sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2 4h12M2 8h8M2 12h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        Menu
+      </button>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="docs-sidebar" id="docs-sidebar" aria-label="Documentation navigation">
+      <div class="docs-sidebar__search">
+        <span class="docs-sidebar__search-icon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M7 13A6 6 0 107 1a6 6 0 000 12zM13 13l-2.5-2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <input
+          class="docs-sidebar__search-input"
+          id="docs-search"
+          type="search"
+          placeholder="Search docs…"
+          aria-label="Search documentation"
+        />
+      </div>
+      <div id="docs-nav" aria-label="Docs sections"></div>
+    </aside>
+
+    <!-- Main content -->
+    <main role="main">
+      <div class="docs-content">
+
+        <nav class="docs-breadcrumb" aria-label="Breadcrumb">
+          <a href="/" class="docs-breadcrumb__link">LinkWrks</a>
+          <span class="docs-breadcrumb__sep" aria-hidden="true">/</span>
+          <a href="docs.html" class="docs-breadcrumb__link">Docs</a>
+          <span class="docs-breadcrumb__sep" aria-hidden="true">/</span>
+          <span id="breadcrumb-slug">Privacy Policy</span>
+        </nav>
+
+        <div id="docs-body" aria-live="polite" aria-label="Documentation content">
+          <!-- Content loaded dynamically by docs.js -->
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/docs.js" defer></script>
+
+  <style>
+    @media (max-width: 1023px) {
+      #mobile-toggle-wrap { display: block !important; }
+    }
+  </style>
+
+</body>
+</html>

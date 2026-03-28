@@ -1,0 +1,16 @@
+{
+  "name": "linkwrks-website",
+  "version": "1.0.0",
+  "description": "LinkWrks — Pakistan's premier verified freelance marketplace. Production SaaS website powered by Cloudflare Pages + Workers.",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "preview": "wrangler pages dev ./public --port 8788",
+    "deploy:pages": "wrangler pages deploy ./public --project-name linkwrks-website",
+    "deploy:worker": "wrangler deploy",
+    "build": "echo 'No build step required — static site'"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
