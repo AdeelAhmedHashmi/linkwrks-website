@@ -4,7 +4,9 @@
   "description": "LinkWrks \u2014 Pakistan's premier verified freelance marketplace. Production SaaS website powered cleanly by Cloudflare Pages.",
   "private": true,
   "scripts": {
-    "dev": "wrangler pages dev ./public --port 8788",
+    "dev": "node serve-local.js",
+    "dev:pages": "wrangler pages dev ./public --port 8788",
+    "preview": "node serve-local.js",
     "deploy": "node prepare-deploy.js && wrangler pages deploy ./.deploy --project-name linkwrks --branch main --commit-dirty=true",
     "build": "echo 'No build step required \u2014 static site'"
   },

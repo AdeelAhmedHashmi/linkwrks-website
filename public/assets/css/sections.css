@@ -455,7 +455,7 @@
   margin-top: 1px;
 }
 
-/* Pakistan map visual */
+/* Regional map visual */
 
 .map__visual {
   position: relative;
@@ -465,15 +465,10 @@
   min-height: 360px;
 }
 
-.map__pk-shape {
-  fill: var(--clr-surface-3);
-  stroke: var(--clr-border-mid);
-  stroke-width: 1.5;
-}
-
-.map__pin {
-  fill: var(--clr-emerald-500);
-  filter: drop-shadow(0 0 6px rgba(16,185,129,0.5));
+.map__map-svg {
+  width: min(100%, 320px);
+  height: auto;
+  filter: drop-shadow(0 24px 50px rgba(2, 6, 23, 0.38));
 }
 
 /* ── Trust / Security ────────────────────────────────────── */

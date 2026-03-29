@@ -325,66 +325,11 @@
       </div>
 
       <div class="map__visual">
-        <svg viewBox="0 0 300 380" width="280" height="360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <radialGradient id="mapGlow" cx="50%" cy="40%" r="50%">
-              <stop offset="0%" stop-color="rgba(16,185,129,0.06)"/>
-              <stop offset="100%" stop-color="rgba(16,185,129,0)"/>
-            </radialGradient>
-          </defs>
-          <ellipse cx="150" cy="150" rx="140" ry="160" fill="url(#mapGlow)"/>
-          <path class="map__pk-shape" d="
-            M 80 40
-            L 100 30 L 130 25 L 160 28 L 185 35
-            L 200 50 L 210 70 L 215 95
-            L 225 110 L 240 115 L 250 125
-            L 245 140 L 235 155 L 240 170
-            L 230 185 L 215 195 L 210 210
-            L 200 225 L 190 240 L 195 255
-            L 185 270 L 170 280 L 155 285
-            L 140 280 L 125 275 L 110 265
-            L 95 250 L 80 240 L 65 230
-            L 55 215 L 50 200 L 55 185
-            L 60 170 L 55 155 L 50 140
-            L 45 125 L 48 110 L 55 95
-            L 58 80 L 68 60 Z
-          "/>
-          <path fill="rgba(16,185,129,0.04)" stroke="rgba(16,185,129,0.12)" stroke-width="1" d="
-            M 80 40 L 100 30 L 130 25 L 160 28 L 185 35
-            L 200 50 L 210 70 L 215 95
-            L 205 105 L 190 100 L 175 95 L 160 90
-            L 145 95 L 130 92 L 115 88 L 100 92
-            L 88 88 L 75 80 L 68 60 Z
-          "/>
-          <!-- City pins -->
-          <g transform="translate(130, 95)">
-            <circle r="5" class="map__pin" opacity="0.9"/>
-            <circle r="10" fill="rgba(16,185,129,0.12)" style="animation:pulse-ring 2.5s ease-in-out infinite"/>
-            <text x="12" y="4" font-family="Inter,sans-serif" font-size="9" fill="rgba(241,245,249,0.6)">Muzaffarabad</text>
-          </g>
-          <g transform="translate(165, 60)">
-            <circle r="4" class="map__pin" opacity="0.8"/>
-            <text x="10" y="4" font-family="Inter,sans-serif" font-size="9" fill="rgba(241,245,249,0.6)">Gilgit</text>
-          </g>
-          <g transform="translate(105, 118)">
-            <circle r="4" class="map__pin" opacity="0.8"/>
-            <text x="10" y="4" font-family="Inter,sans-serif" font-size="9" fill="rgba(241,245,249,0.6)">Rawalakot</text>
-          </g>
-          <g transform="translate(115, 148)">
-            <circle r="4" class="map__pin" opacity="0.7"/>
-            <text x="10" y="4" font-family="Inter,sans-serif" font-size="9" fill="rgba(241,245,249,0.5)">Mirpur</text>
-          </g>
-          <g transform="translate(185, 52)">
-            <circle r="3" fill="none" stroke="rgba(16,185,129,0.3)" stroke-width="1.5" stroke-dasharray="3 3"/>
-            <text x="9" y="4" font-family="Inter,sans-serif" font-size="8" fill="rgba(241,245,249,0.3)">Skardu</text>
-          </g>
-        </svg>
-        <style>
-          @keyframes pulse-ring {
-            0%, 100% { r: 10; opacity: 0.2; }
-            50% { r: 16; opacity: 0; }
-          }
-        </style>
+        <img
+          src="assets/images/coverage-map-ajk-gb.svg"
+          alt="Map outline of Azad Kashmir and Gilgit-Baltistan with markers for Muzaffarabad, Rawalakot, Mirpur, Gilgit, Skardu, and Hunza."
+          class="map__map-svg"
+        />
       </div>
     </div>
   </div>
