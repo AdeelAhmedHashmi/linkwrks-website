@@ -8,7 +8,6 @@ on:
 
 permissions:
   contents: read
-  deployments: write
 
 concurrency:
   group: cloudflare-pages-production
@@ -16,8 +15,12 @@ concurrency:
 
 jobs:
   deploy:
+    name: Deploy to Cloudflare Pages
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
+      deployments: write
 
     steps:
       - name: Checkout repository
@@ -35,10 +38,16 @@ jobs:
       - name: Prepare deploy output
         run: node prepare-deploy.js
 
+      - name: Validate Cloudflare credentials
+        shell: bash
+        run: |
+          if [ -z "${{ secrets.CLOUDFLARE_API_TOKEN }}" ]; then
+            echo "::error::Missing GitHub secret CLOUDFLARE_API_TOKEN"
+            exit 1
+          fi
+
       - name: Deploy to Cloudflare Pages
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ef44e5d295fe442ac323f8a8149ccbeb
-          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-          command: pages deploy ./.deploy --project-name linkwrks --branch main
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ef44e5d295fe442ac323f8a8149ccbeb
+        run: npx wrangler pages deploy ./.deploy --project-name=linkwrks --branch=main
