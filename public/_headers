@@ -7,9 +7,11 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
 
-# Cache static assets for a month
+# Do not mark assets immutable because this site reuses the same filenames
+# between deploys. Without fingerprinted filenames, long immutable caching
+# keeps old CSS/JS on the production aliases even after a new Pages deploy.
 /assets/*
-  Cache-Control: public, max-age=2592000, immutable
+  Cache-Control: public, max-age=0, must-revalidate
 
 # Cache documents (HTML & MD)
 /*.html

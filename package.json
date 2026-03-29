@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "wrangler pages dev ./public --port 8788",
-    "deploy": "wrangler pages deploy ./public --project-name linkwrks",
+    "deploy": "node prepare-deploy.js && wrangler pages deploy ./.deploy --project-name linkwrks --branch main --commit-dirty=true",
     "build": "echo 'No build step required \u2014 static site'"
   },
   "devDependencies": {
