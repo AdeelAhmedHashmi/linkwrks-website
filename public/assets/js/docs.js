@@ -1,21 +1,33 @@
 /**
- * LinkWrks — Docs Renderer
- * Fetches markdown files and renders them dynamically
+ * LinkWrks - Docs Renderer
+ * Fetches markdown files and renders them dynamically.
  */
 
 const DOCS_MANIFEST = [
   {
     section: 'Legal & Policies',
     items: [
-      { title: 'Privacy Policy',      slug: 'privacy-policy' },
-      { title: 'Terms of Service',    slug: 'terms-of-service' },
-      { title: 'Data Protection',     slug: 'data-protection' },
-      { title: 'Data Safety',         slug: 'data-safety' },
+      { title: 'Privacy Policy', slug: 'privacy-policy' },
+      { title: 'Terms of Service', slug: 'terms-of-service' },
+      { title: 'Data Protection', slug: 'data-protection' },
+      { title: 'Data Safety', slug: 'data-safety' }
     ]
   }
 ];
 
-/* ── Minimal Markdown → HTML parser ─────────────────────── */
+function getDocMeta(slug) {
+  for (const section of DOCS_MANIFEST) {
+    const item = section.items.find(entry => entry.slug === slug);
+    if (item) {
+      return {
+        ...item,
+        section: section.section
+      };
+    }
+  }
+
+  return null;
+}
 
 function parseMarkdown(md) {
   const lines = md.split('\n');
@@ -26,9 +38,18 @@ function parseMarkdown(md) {
   let inOl = false;
 
   function closeLists() {
-    if (inUl) { html.push('</ul>'); inUl = false; }
-    if (inOl) { html.push('</ol>'); inOl = false; }
-    if (inTable) { html.push('</tbody></table>'); inTable = false; }
+    if (inUl) {
+      html.push('</ul>');
+      inUl = false;
+    }
+    if (inOl) {
+      html.push('</ol>');
+      inOl = false;
+    }
+    if (inTable) {
+      html.push('</tbody></table>');
+      inTable = false;
+    }
   }
 
   function inlineMarkup(text) {
@@ -40,7 +61,6 @@ function parseMarkdown(md) {
   }
 
   lines.forEach(line => {
-    // Code fence
     if (line.startsWith('```')) {
       closeLists();
       if (inCode) {
@@ -59,41 +79,46 @@ function parseMarkdown(md) {
       return;
     }
 
-    // Headings
-    const h = line.match(/^(#{1,6})\s+(.*)/);
-    if (h) {
+    const headingMatch = line.match(/^(#{1,6})\s+(.*)/);
+    if (headingMatch) {
       closeLists();
-      const level = h[1].length;
-      const id = h[2].toLowerCase().replace(/[^a-z0-9]+/g, '-');
-      html.push(`<h${level} id="${id}">${inlineMarkup(h[2])}</h${level}>`);
+      const level = headingMatch[1].length;
+      const text = headingMatch[2];
+      const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      html.push(`<h${level} id="${id}">${inlineMarkup(text)}</h${level}>`);
       return;
     }
 
-    // Horizontal rule
     if (/^---+$/.test(line.trim())) {
       closeLists();
       html.push('<hr>');
       return;
     }
 
-    // Blockquote
     if (line.startsWith('> ')) {
       closeLists();
       html.push(`<blockquote>${inlineMarkup(line.slice(2))}</blockquote>`);
       return;
     }
 
-    // Table
     if (line.startsWith('|')) {
       if (!inTable) {
         html.push('<table><thead>');
-        const headers = line.split('|').filter(c => c.trim()).map(c => `<th>${inlineMarkup(c.trim())}</th>`).join('');
+        const headers = line
+          .split('|')
+          .filter(cell => cell.trim())
+          .map(cell => `<th>${inlineMarkup(cell.trim())}</th>`)
+          .join('');
         html.push(`<tr>${headers}</tr></thead><tbody>`);
         inTable = true;
       } else if (line.replace(/[\s:|-]/g, '') === '') {
-        // separator row – skip
+        // Separator row.
       } else {
-        const cells = line.split('|').filter(c => c.trim()).map(c => `<td>${inlineMarkup(c.trim())}</td>`).join('');
+        const cells = line
+          .split('|')
+          .filter(cell => cell.trim())
+          .map(cell => `<td>${inlineMarkup(cell.trim())}</td>`)
+          .join('');
         html.push(`<tr>${cells}</tr>`);
       }
       return;
@@ -104,35 +129,40 @@ function parseMarkdown(md) {
       inTable = false;
     }
 
-    // Unordered list
     const ulMatch = line.match(/^[-*+]\s+(.*)/);
     if (ulMatch) {
-      if (!inUl) { html.push('<ul>'); inUl = true; }
+      if (!inUl) {
+        html.push('<ul>');
+        inUl = true;
+      }
       html.push(`<li>${inlineMarkup(ulMatch[1])}</li>`);
       return;
     }
 
-    // Ordered list
     const olMatch = line.match(/^\d+\.\s+(.*)/);
     if (olMatch) {
-      if (!inOl) { html.push('<ol>'); inOl = true; }
+      if (!inOl) {
+        html.push('<ol>');
+        inOl = true;
+      }
       html.push(`<li>${inlineMarkup(olMatch[1])}</li>`);
       return;
     }
 
-    // Close lists if non-list line
-    if (inUl || inOl) closeLists();
+    if (inUl || inOl) {
+      closeLists();
+    }
 
-    // Empty line
     if (!line.trim()) {
       return;
     }
 
-    // Paragraph
     html.push(`<p>${inlineMarkup(line)}</p>`);
   });
 
-  if (inCode) html.push('</code></pre>');
+  if (inCode) {
+    html.push('</code></pre>');
+  }
   closeLists();
 
   return html.join('\n');
@@ -145,12 +175,11 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;');
 }
 
-/* ── Build Sidebar ───────────────────────────────────────── */
-
 function buildSidebar() {
   const container = document.getElementById('docs-nav');
   if (!container) return;
 
+  container.innerHTML = '';
   const fragment = document.createDocumentFragment();
 
   DOCS_MANIFEST.forEach(section => {
@@ -172,15 +201,18 @@ function buildSidebar() {
       link.href = `#${item.slug}`;
       link.textContent = item.title;
       link.dataset.slug = item.slug;
+      link.dataset.section = section.section;
 
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        loadDoc(item.slug, item.title);
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        loadDoc(item.slug, item.title, section.section);
         setActiveLink(link);
         updateUrlHash(item.slug);
-        // close mobile sidebar
+
         const sidebar = document.getElementById('docs-sidebar');
-        if (sidebar) sidebar.classList.remove('is-open');
+        if (sidebar) {
+          sidebar.classList.remove('is-open');
+        }
       });
 
       navEl.appendChild(link);
@@ -203,18 +235,26 @@ function updateUrlHash(slug) {
   history.pushState(null, '', `#${slug}`);
 }
 
-/* ── Load a Doc ──────────────────────────────────────────── */
-
 const docCache = new Map();
 
-async function loadDoc(slug, title) {
+async function loadDoc(slug, title, sectionTitle) {
   const contentEl = document.getElementById('docs-body');
+  const breadcrumbSection = document.getElementById('breadcrumb-section');
   const breadcrumbSlug = document.getElementById('breadcrumb-slug');
   if (!contentEl) return;
 
-  if (breadcrumbSlug) breadcrumbSlug.textContent = title;
+  const meta = getDocMeta(slug);
+  const resolvedTitle = title || meta?.title || 'Document';
+  const resolvedSection = sectionTitle || meta?.section || DOCS_MANIFEST[0]?.section || 'Docs';
 
-  // Smooth fade out
+  if (breadcrumbSection) {
+    breadcrumbSection.textContent = resolvedSection;
+  }
+
+  if (breadcrumbSlug) {
+    breadcrumbSlug.textContent = resolvedTitle;
+  }
+
   contentEl.style.transition = 'opacity 150ms ease-out, transform 150ms ease-out';
   contentEl.style.opacity = '0';
   contentEl.style.transform = 'translateY(4px)';
@@ -230,7 +270,7 @@ async function loadDoc(slug, title) {
       const text = await response.text();
       rendered = `<div class="docs-body">${parseMarkdown(text)}</div>`;
       docCache.set(slug, rendered);
-    } catch (err) {
+    } catch (error) {
       rendered = `
         <div class="docs-body">
           <h1>Document Not Found</h1>
@@ -240,12 +280,10 @@ async function loadDoc(slug, title) {
     }
   }
 
-  // Swap content after fade out completes
   setTimeout(() => {
     contentEl.innerHTML = rendered;
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    
-    // Smooth fade in
+
     requestAnimationFrame(() => {
       contentEl.style.opacity = '1';
       contentEl.style.transform = 'translateY(0)';
@@ -253,27 +291,25 @@ async function loadDoc(slug, title) {
   }, 150);
 }
 
-/* ── Filter / Search ─────────────────────────────────────── */
-
 function initSearch() {
   const input = document.getElementById('docs-search');
   if (!input) return;
 
   input.addEventListener('input', () => {
-    const q = input.value.toLowerCase().trim();
+    const query = input.value.toLowerCase().trim();
+
     document.querySelectorAll('.docs-sidebar__link').forEach(link => {
-      const match = link.textContent.toLowerCase().includes(q);
+      const match = link.textContent.toLowerCase().includes(query);
       link.style.display = match ? '' : 'none';
     });
+
     document.querySelectorAll('.docs-sidebar__section').forEach(section => {
       const hasVisible = Array.from(section.querySelectorAll('.docs-sidebar__link'))
-        .some(l => l.style.display !== 'none');
+        .some(link => link.style.display !== 'none');
       section.style.display = hasVisible ? '' : 'none';
     });
   });
 }
-
-/* ── Mobile sidebar toggle ───────────────────────────────── */
 
 function initMobileSidebarToggle() {
   const toggle = document.getElementById('sidebar-toggle');
@@ -285,32 +321,33 @@ function initMobileSidebarToggle() {
   });
 }
 
-/* ── Initialize ─────────────────────────────────────────── */
-
 document.addEventListener('DOMContentLoaded', () => {
   buildSidebar();
   initSearch();
   initMobileSidebarToggle();
 
-  // Load from hash or default
   const hash = location.hash.slice(1);
   const defaultSlug = 'privacy-policy';
   const defaultTitle = 'Privacy Policy';
+  const defaultSection = DOCS_MANIFEST[0]?.section || 'Docs';
 
   if (hash) {
-    // Find link matching hash
     const matchingLink = document.querySelector(`[data-slug="${hash}"]`);
     if (matchingLink) {
       setActiveLink(matchingLink);
-      const parentSection = matchingLink.closest('.docs-sidebar__section');
-      const titleEl = matchingLink.textContent;
-      loadDoc(hash, titleEl);
+      loadDoc(hash, matchingLink.textContent, matchingLink.dataset.section);
     } else {
-      loadDoc(defaultSlug, defaultTitle);
+      const firstLink = document.querySelector('.docs-sidebar__link');
+      if (firstLink) {
+        setActiveLink(firstLink);
+      }
+      loadDoc(defaultSlug, defaultTitle, defaultSection);
     }
   } else {
     const firstLink = document.querySelector('.docs-sidebar__link');
-    if (firstLink) setActiveLink(firstLink);
-    loadDoc(defaultSlug, defaultTitle);
+    if (firstLink) {
+      setActiveLink(firstLink);
+    }
+    loadDoc(defaultSlug, defaultTitle, defaultSection);
   }
 });

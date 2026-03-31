@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="LinkWrks Documentation — Legal policies and platform guides." />
-  <title>Docs — LinkWrks</title>
+  <meta name="description" content="LinkWrks Documentation - Legal policies and platform guides." />
+  <title>Docs - LinkWrks</title>
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
   <link rel="stylesheet" href="assets/css/tokens.css" />
   <link rel="stylesheet" href="assets/css/base.css" />
@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 </head>
-<body>
+<body class="docs-page">
 
 <header class="navbar" id="navbar" role="banner">
   <div class="container">
@@ -31,7 +31,7 @@
         </svg>
       </a>
       <nav class="navbar__nav" aria-label="Primary">
-        <a href="/"         class="navbar__link">Home</a>
+        <a href="/" class="navbar__link">Home</a>
         <a href="docs.html" class="navbar__link is-active">Docs</a>
       </nav>
       <div class="navbar__actions">
@@ -57,8 +57,9 @@
   </div>
 
   <aside class="docs-sidebar" id="docs-sidebar" aria-label="Documentation navigation">
-
-    <div id="docs-nav" aria-label="Docs sections"></div>
+    <div class="docs-sidebar__inner">
+      <div id="docs-nav" aria-label="Docs sections"></div>
+    </div>
   </aside>
 
   <main role="main">
@@ -67,6 +68,8 @@
         <a href="/" class="docs-breadcrumb__link">LinkWrks</a>
         <span class="docs-breadcrumb__sep" aria-hidden="true">/</span>
         <a href="docs.html" class="docs-breadcrumb__link">Docs</a>
+        <span class="docs-breadcrumb__sep" aria-hidden="true">/</span>
+        <span id="breadcrumb-section">Legal &amp; Policies</span>
         <span class="docs-breadcrumb__sep" aria-hidden="true">/</span>
         <span id="breadcrumb-slug">Privacy Policy</span>
       </nav>
