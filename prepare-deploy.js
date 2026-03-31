@@ -6,7 +6,7 @@ const SOURCE_DIR = path.join(ROOT_DIR, "public");
 const OUTPUT_DIR = path.join(ROOT_DIR, ".deploy");
 const VERSION = new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14);
 const ASSET_REF_PATTERN =
-  /((?:src|href)=["'])(\/?assets\/(?:css|js)\/[^"'?]+\.(?:css|js))(?:\?[^"']*)?(["'])/g;
+  /((?:src|href)=["'])(\/?assets\/[^"'?]+\.(?:css|js|png|jpe?g|webp|svg|gif|avif|ico))(?:\?[^"']*)?(["'])/g;
 
 async function copyDirectory(sourceDir, destinationDir) {
   await fs.mkdir(destinationDir, { recursive: true });
