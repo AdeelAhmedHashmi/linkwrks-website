@@ -262,6 +262,8 @@
 
 .stats-band {
   padding-block: var(--sp-20);
+  background: var(--clr-surface);
+  border-bottom: 1px solid var(--clr-border);
 }
 
 .stats-band__grid {
@@ -314,7 +316,7 @@
 /* ── How It Works ────────────────────────────────────────── */
 
 .how-section {
-  background: var(--clr-surface);
+  background: var(--clr-bg);
   border-top: 1px solid var(--clr-border);
   border-bottom: 1px solid var(--clr-border);
 }
@@ -378,6 +380,13 @@
 }
 
 /* ── Features ────────────────────────────────────────────── */
+
+/* Features section — EVEN bg */
+#features {
+  background: var(--clr-surface);
+  border-top: 1px solid var(--clr-border);
+  border-bottom: 1px solid var(--clr-border);
+}
 
 .features__grid {
   display: grid;
@@ -451,7 +460,7 @@
 
 
 .map-section {
-  background: var(--clr-surface);
+  background: var(--clr-bg);
   border-top: 1px solid var(--clr-border);
   border-bottom: 1px solid var(--clr-border);
 }
@@ -527,6 +536,13 @@
 
 /* ── Trust / Security ────────────────────────────────────── */
 
+/* Trust section — EVEN bg */
+[aria-labelledby="trust-title"] {
+  background: var(--clr-surface);
+  border-top: 1px solid var(--clr-border);
+  border-bottom: 1px solid var(--clr-border);
+}
+
 .trust__grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -554,8 +570,16 @@
 }
 
 .trust-item__icon {
-  font-size: 1.5rem;
-  line-height: 1;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-lg);
+  background: rgba(16,185,129,0.06);
+  border: 1px solid rgba(16,185,129,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--clr-emerald-400);
+  flex-shrink: 0;
 }
 
 .trust-item__title {
@@ -575,6 +599,8 @@
 .cta-section {
   position: relative;
   overflow: hidden;
+  background: var(--clr-bg);
+  border-top: 1px solid var(--clr-border);
 }
 
 .cta-section__glow {
@@ -624,4 +650,344 @@
 
 .cta-section__note span {
   color: var(--clr-emerald-500);
+}
+
+/* ── SCO Collaboration ───────────────────────────────────── */
+
+.sco-section {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    var(--clr-bg) 0%,
+    rgba(16,185,129,0.03) 50%,
+    var(--clr-bg) 100%
+  );
+  border-top: 1px solid rgba(16,185,129,0.14);
+  border-bottom: 1px solid rgba(16,185,129,0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(16,185,129,0.07),
+    inset 0 -1px 0 rgba(16,185,129,0.07);
+}
+
+.sco-section__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sco-section__glow {
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 700px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(16,185,129,0.09) 0%, rgba(34,211,238,0.04) 45%, transparent 70%);
+  filter: blur(60px);
+}
+
+/* Second ambient glow on the left */
+.sco-section__bg::after {
+  content: '';
+  position: absolute;
+  top: 10%;
+  left: -15%;
+  width: 500px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(34,211,238,0.05) 0%, transparent 65%);
+  filter: blur(80px);
+}
+
+/* Inner layout */
+
+.sco__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-12);
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 1024px) {
+  .sco__inner {
+    grid-template-columns: 1fr 460px;
+    gap: var(--sp-16);
+  }
+}
+
+/* Left — content */
+
+.sco__eyebrow {
+  margin-bottom: var(--sp-5);
+}
+
+/* Make the badge pop more as a sponsor callout */
+.sco__eyebrow .sco-badge {
+  padding: 0.45rem 1rem;
+  font-size: var(--text-xs);
+  background: rgba(16,185,129,0.1);
+  border-color: rgba(16,185,129,0.25);
+  letter-spacing: 0.05em;
+  font-weight: var(--fw-semibold);
+}
+
+.sco__headline {
+  margin-bottom: var(--sp-4);
+  font-size: clamp(var(--text-3xl), 4.5vw, var(--text-5xl));
+}
+
+.sco__lead {
+  margin-bottom: var(--sp-8);
+  max-width: 48ch;
+  font-size: var(--text-lg);
+}
+
+.sco__pillars {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.sco__pillar {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  font-size: var(--text-sm);
+  color: var(--clr-text-muted);
+  line-height: var(--lh-relaxed);
+}
+
+.sco__pillar-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  background: rgba(16,185,129,0.08);
+  border: 1px solid rgba(16,185,129,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--clr-emerald-400);
+}
+
+/* Right — SVG diagram */
+
+.sco__visual-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 1024px) {
+  .sco__visual-wrap {
+    justify-content: flex-end;
+  }
+}
+
+.sco__diagram {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.35));
+}
+
+
+/* ============================================================
+   Mobile Section Fixes — Principled & Reliable
+   ============================================================ */
+
+/* ── Hero — clean single column on mobile ─────────────────── */
+
+@media (max-width: 639px) {
+  .hero__content {
+    padding-block: var(--sp-12) var(--sp-16);
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .hero__eyebrow {
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    margin-bottom: var(--sp-6);
+  }
+
+  .hero__headline {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  .hero__sub {
+    max-width: 100%;
+  }
+
+  .hero__trust {
+    gap: var(--sp-2);
+  }
+
+  .hero__trust-divider {
+    display: none;
+  }
+}
+
+/* ── Stats band — 2-col on mobile ────────────────────────── */
+
+@media (max-width: 479px) {
+  .stats-band__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--sp-6) var(--sp-4);
+  }
+
+  /* Show all 3 items properly — 3rd item spans full width */
+  .stats-band__item:nth-child(3) {
+    grid-column: 1 / -1;
+    max-width: 200px;
+    margin-inline: auto;
+  }
+
+  /* Hide vertical dividers between items on mobile */
+  .stats-band__item + .stats-band__item::before {
+    display: none;
+  }
+}
+
+/* ── How-it-works — single col with proper spacing ────────── */
+
+@media (max-width: 767px) {
+  .how__grid {
+    gap: var(--sp-4);
+  }
+
+  .how__step {
+    padding: var(--sp-6);
+  }
+
+  .how__step-title {
+    font-size: var(--text-base);
+  }
+}
+
+/* ── Features grid — single col on mobile ────────────────── */
+
+@media (max-width: 639px) {
+  .features__grid {
+    grid-template-columns: 1fr;
+    gap: var(--sp-4);
+  }
+
+  .features__grid .card--wide,
+  .features__grid .card--feature {
+    grid-column: 1;
+  }
+}
+
+/* ── Locations / Map — clean mobile layout ────────────────── */
+
+@media (max-width: 767px) {
+  .map__inner {
+    gap: var(--sp-10);
+  }
+
+  .map__cities {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-2);
+    margin-top: var(--sp-6);
+  }
+
+  .map__city {
+    padding: var(--sp-3) var(--sp-4);
+  }
+
+  .map__city-name {
+    font-size: var(--text-xs);
+  }
+
+  .map__city-region {
+    font-size: 0.65rem;
+  }
+
+  .map__visual {
+    min-height: 220px;
+    order: -1;
+  }
+
+  .map__map-svg {
+    width: min(100%, 240px);
+  }
+}
+
+/* ── Trust grid — 1 col on mobile, 2 on tablet ───────────── */
+
+@media (max-width: 479px) {
+  .trust__grid {
+    grid-template-columns: 1fr;
+    gap: var(--sp-4);
+  }
+
+  .trust-item {
+    padding: var(--sp-5) var(--sp-6);
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--sp-4);
+  }
+
+  .trust-item__icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+  }
+}
+
+/* ── CTA section — centered, readable ────────────────────── */
+
+@media (max-width: 639px) {
+  .cta-section__inner {
+    gap: var(--sp-5);
+    padding-inline: var(--sp-2);
+  }
+
+  .cta-section__sub {
+    font-size: var(--text-base);
+  }
+}
+
+/* ── Logos band — wrapping ────────────────────────────────── */
+
+@media (max-width: 639px) {
+  .logos-band__inner {
+    flex-direction: column;
+    gap: var(--sp-4);
+    align-items: flex-start;
+  }
+
+  .logos-band__label {
+    margin-right: 0;
+  }
+
+  .logos-band__items {
+    gap: var(--sp-4) var(--sp-6);
+    justify-content: flex-start;
+  }
+}
+
+/* ── SCO Section — mobile adjustments ────────────────────── */
+
+@media (max-width: 639px) {
+  .sco__inner {
+    gap: var(--sp-10);
+  }
+
+  .sco__diagram {
+    max-width: 340px;
+  }
+
+  .sco__pillars {
+    gap: var(--sp-3);
+  }
 }

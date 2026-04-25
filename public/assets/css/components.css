@@ -298,8 +298,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.25rem;
   margin-bottom: var(--sp-6);
+  flex-shrink: 0;
+}
+
+.card__icon svg {
+  width: 22px;
+  height: 22px;
   flex-shrink: 0;
 }
 
@@ -488,4 +493,119 @@
 @keyframes pulse-dot {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.4; transform: scale(0.75); }
+}
+
+/* ============================================================
+   Mobile Component Fixes — Principled & Reliable
+   ============================================================ */
+
+/* ── Navbar — prevent logo/actions overflow on narrow screens */
+
+@media (max-width: 374px) {
+  .navbar__logo-svg {
+    height: 16px;
+  }
+  .btn--sm {
+    font-size: 0.6875rem;
+    padding: 0.45rem var(--sp-3);
+  }
+}
+
+/* ── Mobile menu — full-width stacked layout ──────────────── */
+
+.mobile-menu {
+  /* Ensure full bleed with no horizontal scroll */
+  left: 0;
+  right: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.mobile-menu__link {
+  /* Larger tap target */
+  padding: var(--sp-4) var(--sp-4);
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+}
+
+.mobile-menu__actions .btn {
+  min-height: 52px;
+  font-size: var(--text-base);
+}
+
+/* ── Cards — single column on phones ─────────────────────── */
+
+@media (max-width: 479px) {
+  .card {
+    padding: var(--sp-6);
+    border-radius: var(--radius-lg);
+  }
+
+  .card:hover {
+    /* Disable lift on touch devices to avoid sticky state */
+    transform: none;
+  }
+
+  .trust-item:hover,
+  .how__step:hover {
+    transform: none;
+  }
+}
+
+/* ── Footer — readable on narrow screens ──────────────────── */
+
+@media (max-width: 479px) {
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: var(--sp-8);
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    gap: var(--sp-3);
+    text-align: center;
+  }
+
+  .footer__legal {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--sp-3) var(--sp-5);
+  }
+
+  .footer__copy {
+    font-size: 0.6875rem;
+  }
+}
+
+/* ── Pills — wrap gracefully ──────────────────────────────── */
+
+.hero__trust {
+  flex-wrap: wrap;
+  row-gap: var(--sp-2);
+}
+
+/* ── Hero CTA buttons — stack on very small screens ───────── */
+
+@media (max-width: 479px) {
+  .hero__cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__cta .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .cta-section__actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .cta-section__actions .btn {
+    width: 100%;
+  }
 }

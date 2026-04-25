@@ -406,3 +406,87 @@
   color: var(--clr-text);
   font-weight: var(--fw-semibold);
 }
+
+/* ============================================================
+   Mobile Docs Page Fixes
+   ============================================================ */
+
+/* ── Docs content — comfortable padding on small screens ─── */
+
+@media (max-width: 639px) {
+  .docs-content {
+    padding: var(--sp-6) var(--sp-5) var(--sp-16);
+  }
+
+  .docs-breadcrumb {
+    margin-bottom: var(--sp-6);
+    font-size: 0.65rem;
+    flex-wrap: wrap;
+    gap: var(--sp-1) var(--sp-2);
+  }
+
+  .docs-body h1 {
+    font-size: var(--text-2xl);
+  }
+
+  .docs-body h2 {
+    font-size: var(--text-xl);
+    margin-top: var(--sp-8);
+  }
+
+  .docs-body h3 {
+    font-size: var(--text-lg);
+  }
+
+  .docs-body pre {
+    padding: var(--sp-4);
+    font-size: 0.8rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .docs-body table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+  }
+}
+
+/* ── Docs sidebar toggle — visible, tappable ─────────────── */
+
+@media (max-width: 1023px) {
+  #mobile-toggle-wrap {
+    position: sticky;
+    top: var(--nav-height);
+    z-index: 40;
+    background: var(--clr-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--clr-border);
+    padding: var(--sp-3) var(--sp-5);
+  }
+
+  .docs-sidebar-toggle {
+    min-height: 44px;
+    font-size: var(--text-sm);
+  }
+}
+
+/* ── Open sidebar — legible and tappable links ───────────── */
+
+.docs-sidebar.is-open .docs-sidebar__link {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding-block: var(--sp-2);
+  font-size: var(--text-base);
+}
+
+@media (max-width: 479px) {
+  .docs-sidebar.is-open {
+    width: 100%;
+    left: 0;
+    right: 0;
+  }
+}

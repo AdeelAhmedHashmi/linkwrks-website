@@ -139,6 +139,189 @@
   </div>
 </div>
 
+<!-- ── SCO Collaboration ─────────────────────────────────────── -->
+<section class="sco-section section" id="sco-collaboration" aria-labelledby="sco-title">
+  <div class="sco-section__bg" aria-hidden="true">
+    <div class="sco-section__glow"></div>
+  </div>
+  <div class="container">
+    <div class="sco__inner">
+
+      <!-- Left: copy -->
+      <div class="sco__content reveal">
+        <div class="sco__eyebrow">
+          <span class="sco-badge">
+            <span class="sco-badge__dot"></span>
+            Official Sponsor
+          </span>
+        </div>
+        <h2 class="section-title sco__headline" id="sco-title">
+          Backed by <span class="grad">SCO</span>
+        </h2>
+        <p class="section-sub sco__lead">
+          linkwrks operates under the SCO IT Vision — connecting Pakistan's Software Technology Parks to the global digital economy.
+        </p>
+
+        <ul class="sco__pillars" aria-label="Vision pillars">
+          <li class="sco__pillar">
+            <span class="sco__pillar-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M3 10l4 4 10-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span>National digital infrastructure &amp; IT development</span>
+          </li>
+          <li class="sco__pillar">
+            <span class="sco__pillar-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M3 10l4 4 10-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span>Youth &amp; freelancer empowerment through technology</span>
+          </li>
+          <li class="sco__pillar">
+            <span class="sco__pillar-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M3 10l4 4 10-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span>Innovation ecosystems in AJ&amp;K &amp; Gilgit-Baltistan</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Right: connection diagram -->
+      <div class="sco__visual-wrap reveal reveal--delay-2" aria-hidden="true">
+        <!--
+          Layout grid (viewBox 480 × 280):
+          Left col  centre x = 68   (node w=72, so x=32..104)
+          Hub       centre x = 240  (node w=88, so x=196..284)
+          Right col centre x = 412  (node w=72, so x=376..448)
+
+          3 rows, evenly spaced:
+          Row 1  cy = 70
+          Row 2  cy = 140  ← vertical centre
+          Row 3  cy = 210
+
+          Node height = 46.  cx±23 = top/bottom edges.
+          Hub: 196..284, top=117, bottom=163, cy=140
+
+          Lines from right edge of left nodes (x=104)
+            → left edge of hub (x=196)
+          Lines from right edge of hub (x=284)
+            → left edge of right nodes (x=376)
+        -->
+        <svg class="sco__diagram" viewBox="0 0 480 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="dg-line" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%"   stop-color="#10b981" stop-opacity="0.55"/>
+              <stop offset="50%"  stop-color="#22d3ee" stop-opacity="0.85"/>
+              <stop offset="100%" stop-color="#10b981" stop-opacity="0.55"/>
+            </linearGradient>
+            <linearGradient id="dg-hub" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%"   stop-color="#10b981"/>
+              <stop offset="100%" stop-color="#22d3ee"/>
+            </linearGradient>
+            <filter id="dg-glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="2.5" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="dg-softglow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="18" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- Central ambient glow -->
+          <ellipse cx="240" cy="140" rx="80" ry="52" fill="url(#dg-hub)" opacity="0.05" filter="url(#dg-softglow)"/>
+
+          <!-- ── Lines: left nodes → hub ── -->
+          <!-- top:    (104,70)  → (196,140) -->
+          <line x1="104" y1="70"  x2="196" y2="140" stroke="url(#dg-line)" stroke-width="1.5" stroke-dasharray="5 3.5" opacity="0.75"/>
+          <!-- mid:    (104,140) → (196,140) -->
+          <line x1="104" y1="140" x2="196" y2="140" stroke="url(#dg-line)" stroke-width="1.5" stroke-dasharray="5 3.5" opacity="0.75"/>
+          <!-- bot:    (104,210) → (196,140) -->
+          <line x1="104" y1="210" x2="196" y2="140" stroke="url(#dg-line)" stroke-width="1.5" stroke-dasharray="5 3.5" opacity="0.75"/>
+
+          <!-- ── Lines: hub → right nodes ── -->
+          <!-- top:    (284,140) → (376,70)  -->
+          <line x1="284" y1="140" x2="376" y2="70"  stroke="url(#dg-line)" stroke-width="1.5" stroke-dasharray="5 3.5" opacity="0.75"/>
+          <!-- mid:    (284,140) → (376,140) -->
+          <line x1="284" y1="140" x2="376" y2="140" stroke="url(#dg-line)" stroke-width="1.5" stroke-dasharray="5 3.5" opacity="0.75"/>
+          <!-- bot:    (284,140) → (376,210) -->
+          <line x1="284" y1="140" x2="376" y2="210" stroke="url(#dg-line)" stroke-width="1.5" stroke-dasharray="5 3.5" opacity="0.75"/>
+
+          <!-- ── Animated dots ── -->
+          <circle r="3" fill="#10b981" filter="url(#dg-glow)">
+            <animateMotion dur="2.4s" repeatCount="indefinite"            path="M104,70  L196,140"/>
+          </circle>
+          <circle r="3" fill="#22d3ee" filter="url(#dg-glow)">
+            <animateMotion dur="2.0s" repeatCount="indefinite" begin="0.5s" path="M104,140 L196,140"/>
+          </circle>
+          <circle r="3" fill="#10b981" filter="url(#dg-glow)">
+            <animateMotion dur="2.6s" repeatCount="indefinite" begin="1.1s" path="M104,210 L196,140"/>
+          </circle>
+          <circle r="3" fill="#22d3ee" filter="url(#dg-glow)">
+            <animateMotion dur="2.2s" repeatCount="indefinite" begin="0.3s" path="M284,140 L376,70"/>
+          </circle>
+          <circle r="3" fill="#10b981" filter="url(#dg-glow)">
+            <animateMotion dur="1.9s" repeatCount="indefinite" begin="0.9s" path="M284,140 L376,140"/>
+          </circle>
+          <circle r="3" fill="#22d3ee" filter="url(#dg-glow)">
+            <animateMotion dur="2.8s" repeatCount="indefinite" begin="1.5s" path="M284,140 L376,210"/>
+          </circle>
+
+          <!-- ══ LEFT NODES (cx=68, w=72, h=46) ══ -->
+          <!-- Node 1 · cy=70 → y=47..93 -->
+          <rect x="32" y="47" width="72" height="46" rx="10" fill="#111827" stroke="rgba(16,185,129,0.28)" stroke-width="1"/>
+          <text x="68" y="67" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7.5" fill="#475569" letter-spacing="0.06em">SCO</text>
+          <text x="68" y="83" text-anchor="middle" font-family="'Inter',sans-serif" font-size="9.5" font-weight="600" fill="#94a3b8">AJ&amp;K STP</text>
+
+          <!-- Node 2 · cy=140 → y=117..163 -->
+          <rect x="32" y="117" width="72" height="46" rx="10" fill="#111827" stroke="rgba(16,185,129,0.22)" stroke-width="1"/>
+          <text x="68" y="137" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7.5" fill="#475569" letter-spacing="0.06em">SCO</text>
+          <text x="68" y="153" text-anchor="middle" font-family="'Inter',sans-serif" font-size="9.5" font-weight="600" fill="#94a3b8">GB STP</text>
+
+          <!-- Node 3 · cy=210 → y=187..233 -->
+          <rect x="32" y="187" width="72" height="46" rx="10" fill="#111827" stroke="rgba(16,185,129,0.16)" stroke-width="1"/>
+          <text x="68" y="207" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7.5" fill="#475569" letter-spacing="0.06em">SCO</text>
+          <text x="68" y="223" text-anchor="middle" font-family="'Inter',sans-serif" font-size="9.5" font-weight="600" fill="#94a3b8">Network</text>
+
+          <!-- ══ HUB (cx=240, cy=140, w=88, h=68) ══ -->
+          <rect x="196" y="106" width="88" height="68" rx="14" fill="#0a101e" stroke="rgba(16,185,129,0.45)" stroke-width="1.5"/>
+          <rect x="197" y="107" width="86" height="66" rx="13" fill="url(#dg-hub)" opacity="0.05"/>
+          <!-- Single-line "linkwrks": "link" in white, "wrks" in emerald, same baseline -->
+          <text x="240" y="136" text-anchor="middle" font-family="'Inter',sans-serif" font-size="13" font-weight="700" fill="#f1f5f9" letter-spacing="-0.03em">link<tspan fill="#34d399">wrks</tspan></text>
+          <text x="240" y="154" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7" fill="#334155" letter-spacing="0.1em">PLATFORM</text>
+
+          <!-- ══ RIGHT NODES (cx=412, w=72, h=46) ══ -->
+          <!-- Node 1 · cy=70 → y=47..93 -->
+          <rect x="376" y="47" width="72" height="46" rx="10" fill="#111827" stroke="rgba(34,211,238,0.22)" stroke-width="1"/>
+          <!-- Globe icon (SVG path, centred at 412,63) -->
+          <circle cx="412" cy="63" r="7" stroke="#22d3ee" stroke-width="1.2" stroke-opacity="0.7"/>
+          <ellipse cx="412" cy="63" rx="3.5" ry="7" stroke="#22d3ee" stroke-width="1.1" stroke-opacity="0.5"/>
+          <line x1="405" y1="63" x2="419" y2="63" stroke="#22d3ee" stroke-width="1.1" stroke-opacity="0.5"/>
+          <text x="412" y="83" text-anchor="middle" font-family="'Inter',sans-serif" font-size="9.5" font-weight="600" fill="#94a3b8">Global</text>
+
+          <!-- Node 2 · cy=140 → y=117..163 -->
+          <rect x="376" y="117" width="72" height="46" rx="10" fill="#111827" stroke="rgba(34,211,238,0.17)" stroke-width="1"/>
+          <!-- Briefcase icon centred at 412,133 -->
+          <rect x="405" y="129" width="14" height="10" rx="2" stroke="#22d3ee" stroke-width="1.2" stroke-opacity="0.7"/>
+          <path d="M409 129v-2a1.5 1.5 0 0 1 3 0v2" stroke="#22d3ee" stroke-width="1.1" stroke-opacity="0.6" stroke-linecap="round"/>
+          <line x1="405" y1="134" x2="419" y2="134" stroke="#22d3ee" stroke-width="1" stroke-opacity="0.4"/>
+          <text x="412" y="153" text-anchor="middle" font-family="'Inter',sans-serif" font-size="9.5" font-weight="600" fill="#94a3b8">Clients</text>
+
+          <!-- Node 3 · cy=210 → y=187..233 -->
+          <rect x="376" y="187" width="72" height="46" rx="10" fill="#111827" stroke="rgba(34,211,238,0.13)" stroke-width="1"/>
+          <!-- Lightning bolt centred at 412,203 -->
+          <path d="M414 196l-5 8h4l-2 7 6-9h-4l1-6z" stroke="#22d3ee" stroke-width="1.2" stroke-opacity="0.7" stroke-linejoin="round"/>
+          <text x="412" y="223" text-anchor="middle" font-family="'Inter',sans-serif" font-size="9.5" font-weight="600" fill="#94a3b8">Remote</text>
+
+          <!-- ── Bottom labels ── -->
+          <text x="68"  y="252" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7" fill="#1e293b" letter-spacing="0.08em">SCO VERIFIED</text>
+          <text x="240" y="252" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7" fill="#1e293b" letter-spacing="0.08em">MARKETPLACE</text>
+          <text x="412" y="252" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7" fill="#1e293b" letter-spacing="0.08em">WORLDWIDE</text>
+        </svg>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 <!-- ── Stats ──────────────────────────────────────────────── -->
 <section class="stats-band">
   <div class="container">
@@ -203,7 +386,9 @@
     <div class="features__grid">
       <div class="card card--feature card--wide reveal">
         <div class="feature-card__stack feature-card__stack--wide">
-          <div class="card__icon card__icon--emerald">🏢</div>
+          <div class="card__icon card__icon--emerald">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--clr-emerald-400)" aria-hidden="true"><path d="M3 21V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14"/><path d="M9 21V11h6v10"/><path d="M3 21h18"/><path d="M9 7h.01M15 7h.01"/></svg>
+          </div>
           <p class="feature-card__eyebrow">Network</p>
           <h3 class="card__title">STP-Native Networking</h3>
           <p class="card__body">Profiles are anchored to real STP locations and room numbers, making discovery grounded and trustworthy. Find professionals in the same building, nearby parks, or across the verified LinkWrks network.</p>
@@ -212,7 +397,9 @@
 
       <div class="card card--feature reveal">
         <div class="feature-card__stack">
-          <div class="card__icon card__icon--cyan">⚡</div>
+          <div class="card__icon card__icon--cyan">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--clr-cyan-400)" aria-hidden="true"><path d="M9 11V6l7-3v5"/><path d="M9 17V11l7-3v6"/><rect x="2" y="14" width="7" height="7" rx="1"/><rect x="15" y="3" width="7" height="7" rx="1"/></svg>
+          </div>
           <p class="feature-card__eyebrow">Delivery</p>
           <h3 class="card__title">Milestone-Based Contracts</h3>
           <p class="card__body">Define project phases upfront. Milestones are tracked seamlessly — professionals submit work on completion, and clients stay updated throughout the delivery process.</p>
@@ -221,7 +408,9 @@
 
       <div class="card card--feature reveal reveal--delay-1">
         <div class="feature-card__stack">
-          <div class="card__icon card__icon--emerald">💬</div>
+          <div class="card__icon card__icon--emerald">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--clr-emerald-400)" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg>
+          </div>
           <p class="feature-card__eyebrow">Communication</p>
           <h3 class="card__title">Real-Time Collaboration</h3>
           <p class="card__body">Built-in messaging with file sharing, Zoom integration, and action-based messages — contract offers, revision requests, and milestone approvals all within the chat.</p>
@@ -230,7 +419,9 @@
 
       <div class="card card--feature reveal reveal--delay-2">
         <div class="feature-card__stack">
-          <div class="card__icon card__icon--amber">📌</div>
+          <div class="card__icon card__icon--amber">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:#fbbf24" aria-hidden="true"><path d="M21 13.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.5"/><path d="M16 2l6 6-9 9-4 1 1-4 6-12z"/></svg>
+          </div>
           <p class="feature-card__eyebrow">Opportunity</p>
           <h3 class="card__title">Job Exploration &amp; Sharing</h3>
           <p class="card__body">Freelancers can explore active jobs, apply directly, or publish their own opportunities for collaborators. LinkWrks makes it easy to share projects across the network and route work to the right specialist.</p>
@@ -239,7 +430,9 @@
 
       <div class="card card--feature reveal reveal--delay-3">
         <div class="feature-card__stack">
-          <div class="card__icon card__icon--emerald">🛡️</div>
+          <div class="card__icon card__icon--emerald">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--clr-emerald-400)" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
           <p class="feature-card__eyebrow">Trust</p>
           <h3 class="card__title">Verified Professionals</h3>
           <p class="card__body">Every freelancer is verified before going live, with identity and STP affiliation checked first. Clients hire with more confidence, and professionals collaborate inside a network built on real credentials.</p>
@@ -325,28 +518,39 @@
 
     <div class="trust__grid">
       <div class="trust-item reveal">
-        <div class="trust-item__icon">🛡️</div>
+        <div class="trust-item__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
         <h3 class="trust-item__title">SCO Verified Identity</h3>
         <p class="trust-item__desc">Every professional is verified through the Special Communications Organization before accessing platform features.</p>
       </div>
       <div class="trust-item reveal reveal--delay-1">
-        <div class="trust-item__icon">📊</div>
+        <div class="trust-item__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+        </div>
         <h3 class="trust-item__title">Milestone Tracking</h3>
         <p class="trust-item__desc">Project phases are tracked securely per milestone. Professionals and clients stay synced on deliverables and timelines without external tools.</p>
       </div>
       <div class="trust-item reveal reveal--delay-2">
-        <div class="trust-item__icon">🔐</div>
+        <div class="trust-item__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1" fill="currentColor"/></svg>
+        </div>
         <h3 class="trust-item__title">AES-256 Encryption</h3>
         <p class="trust-item__desc">All data at rest and in transit is encrypted to the highest standards. Your profile, contracts, and communications are private.</p>
       </div>
       <div class="trust-item reveal reveal--delay-3">
-        <div class="trust-item__icon">🤝</div>
+        <div class="trust-item__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
         <h3 class="trust-item__title">Professional Network</h3>
         <p class="trust-item__desc">Our unified system manages contracts, profiles, and job subscriptions — ensuring both parties maintain an organized and authentic professional pipeline.</p>
       </div>
     </div>
   </div>
 </section>
+
+<!-- ── SCO Collaboration ────────────────────────────────────── -->
+
 
 <!-- ── CTA ─────────────────────────────────────────────────── -->
 <section class="cta-section section">

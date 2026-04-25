@@ -166,3 +166,95 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
 .reveal--delay-4 { transition-delay: 320ms; }
 .reveal--delay-5 { transition-delay: 400ms; }
 .reveal--delay-6 { transition-delay: 480ms; }
+/* ============================================================
+   Mobile Layout Enhancements — Reliable & Principled
+   ============================================================ */
+
+/* ── Touch targets — minimum 44×44px (mobile only) ────────── */
+
+@media (max-width: 1023px) {
+  .btn {
+    min-height: 44px;
+  }
+
+  .mobile-menu__link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  .footer__link, .footer__legal-link,
+  .docs-sidebar__link, .docs-breadcrumb__link {
+    min-height: 44px;
+    line-height: 44px;
+    display: block;
+  }
+}
+
+/* ── Safe area insets (notched phones) ─────────────────────── */
+
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  body {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .mobile-menu {
+    padding-bottom: calc(var(--sp-8) + env(safe-area-inset-bottom));
+  }
+  .footer {
+    padding-bottom: calc(var(--sp-10) + env(safe-area-inset-bottom));
+  }
+}
+
+/* ── Fluid typography — scale between 375px and 1200px ─────── */
+
+@media (max-width: 639px) {
+  .section-title {
+    font-size: clamp(1.75rem, 7vw, var(--text-3xl));
+    letter-spacing: -0.03em;
+  }
+
+  .section-sub {
+    font-size: var(--text-base);
+  }
+
+  .hero__headline {
+    font-size: clamp(2rem, 9vw, 2.75rem);
+    letter-spacing: -0.04em;
+  }
+
+  .hero__sub {
+    font-size: var(--text-base);
+  }
+
+  .cta-section__headline {
+    font-size: clamp(1.75rem, 7vw, var(--text-3xl));
+  }
+}
+
+/* ── Spacing scale compression for small screens ──────────── */
+
+@media (max-width: 639px) {
+  .section { padding-block: var(--sp-16); }
+  .section-header { margin-bottom: var(--sp-10); }
+}
+
+/* ── Prevent overflow on small viewports ──────────────────── */
+/* Do NOT constrain .container here — it manages its own max-width and centering */
+
+section, header, footer, main {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ── Better focus states for keyboard / switch nav ────────── */
+
+:focus-visible {
+  outline: 2px solid var(--clr-emerald-500);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
