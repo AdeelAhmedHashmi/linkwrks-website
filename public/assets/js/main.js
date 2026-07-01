@@ -132,6 +132,109 @@ function initCounters() {
   counters.forEach(c => io.observe(c));
 }
 
+/* ── Vision Carousel ─────────────────────────────────────── */
+
+function initVisionCarousel() {
+  const track = document.getElementById('vision-carousel-track');
+  if (!track) return;
+
+  const slides = track.querySelectorAll('.vision-carousel__slide');
+  const prevBtn = document.getElementById('vision-prev');
+  const nextBtn = document.getElementById('vision-next');
+
+  if (slides.length < 2) return;
+
+  let current = 0;
+  let autoTimer = null;
+  const autoDelay = 8000;
+
+  function goToSlide(index) {
+    if (index === current) return;
+
+    // Deactivate current
+    slides[current].classList.remove('is-active');
+
+    // Activate new
+    current = index;
+    slides[current].classList.add('is-active');
+
+    // Re-trigger reveal animations on the new slide
+    const reveals = slides[current].querySelectorAll('.reveal:not(.is-visible)');
+    reveals.forEach(el => el.classList.add('is-visible'));
+  }
+
+  function nextSlide() {
+    goToSlide((current + 1) % slides.length);
+  }
+
+  function prevSlide() {
+    goToSlide((current - 1 + slides.length) % slides.length);
+  }
+
+  function startAutoAdvance() {
+    stopAutoAdvance();
+    autoTimer = setInterval(nextSlide, autoDelay);
+  }
+
+  function stopAutoAdvance() {
+    if (autoTimer) {
+      clearInterval(autoTimer);
+      autoTimer = null;
+    }
+  }
+
+  // Arrow navigation
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      prevSlide();
+      startAutoAdvance();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      nextSlide();
+      startAutoAdvance();
+    });
+  }
+
+  // Pause on hover
+  const section = track.closest('.vision-carousel');
+  if (section) {
+    section.addEventListener('mouseenter', stopAutoAdvance);
+    section.addEventListener('mouseleave', startAutoAdvance);
+  }
+
+  // Touch/swipe support
+  let touchStartX = 0;
+  let touchEndX = 0;
+
+  track.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+  }, { passive: true });
+
+  track.addEventListener('touchend', (e) => {
+    touchEndX = e.changedTouches[0].screenX;
+    const diff = touchStartX - touchEndX;
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) nextSlide();
+      else prevSlide();
+      startAutoAdvance();
+    }
+  }, { passive: true });
+
+  // Keyboard support
+  if (section) {
+    section.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { prevSlide(); startAutoAdvance(); }
+      if (e.key === 'ArrowRight') { nextSlide(); startAutoAdvance(); }
+    });
+  }
+
+  // Start auto-advance
+  startAutoAdvance();
+}
+
 /* ── Init ────────────────────────────────────────────────── */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -139,4 +242,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initSmoothScroll();
   initScrollReveal();
   initCounters();
+  initVisionCarousel();
 });
