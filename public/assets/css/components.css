@@ -516,12 +516,19 @@
 
 @media (max-width: 767px) {
   .navbar__actions .btn {
-    background: none;
-    border: none;
+    background: none !important;
+    border: none !important;
     padding: 0;
     color: var(--clr-text-muted);
     min-width: 32px;
     justify-content: center;
+    box-shadow: none !important;
+  }
+  .navbar__actions .btn:hover {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: var(--clr-text-muted);
   }
   .navbar__actions .btn svg {
     width: 16px;
