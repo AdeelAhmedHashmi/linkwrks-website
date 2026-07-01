@@ -230,12 +230,10 @@
           <ellipse cx="240" cy="140" rx="80" ry="52" fill="url(#dg-hub)" opacity="0.05" filter="url(#dg-softglow)"/>
 
           <!-- ── Lines: left nodes → hub ── -->
-          <!-- top:    (104,70)  → (196,140) -->
-          <line x1="104" y1="70"  x2="196" y2="140" stroke="url(#dg-line)" stroke-width="1.5" stroke-dasharray="5 3.5" opacity="0.75"/>
-          <!-- mid:    (104,140) → (196,140) -->
-          <line x1="104" y1="140" x2="196" y2="140" stroke="url(#dg-line)" stroke-width="1.5" stroke-dasharray="5 3.5" opacity="0.75"/>
-          <!-- bot:    (104,210) → (196,140) -->
-          <line x1="104" y1="210" x2="196" y2="140" stroke="url(#dg-line)" stroke-width="1.5" stroke-dasharray="5 3.5" opacity="0.75"/>
+          <!-- top:    (104,100) → (196,140) -->
+          <line x1="104" y1="100" x2="196" y2="140" stroke="url(#dg-line)" stroke-width="1.5" stroke-dasharray="5 3.5" opacity="0.75"/>
+          <!-- bot:    (104,180) → (196,140) -->
+          <line x1="104" y1="180" x2="196" y2="140" stroke="url(#dg-line)" stroke-width="1.5" stroke-dasharray="5 3.5" opacity="0.75"/>
 
           <!-- ── Lines: hub → right nodes ── -->
           <!-- top:    (284,140) → (376,70)  -->
@@ -247,13 +245,10 @@
 
           <!-- ── Animated dots ── -->
           <circle r="3" fill="#10b981" filter="url(#dg-glow)">
-            <animateMotion dur="2.4s" repeatCount="indefinite"            path="M104,70  L196,140"/>
+            <animateMotion dur="2.4s" repeatCount="indefinite"            path="M104,100 L196,140"/>
           </circle>
           <circle r="3" fill="#22d3ee" filter="url(#dg-glow)">
-            <animateMotion dur="2.0s" repeatCount="indefinite" begin="0.5s" path="M104,140 L196,140"/>
-          </circle>
-          <circle r="3" fill="#10b981" filter="url(#dg-glow)">
-            <animateMotion dur="2.6s" repeatCount="indefinite" begin="1.1s" path="M104,210 L196,140"/>
+            <animateMotion dur="2.6s" repeatCount="indefinite" begin="0.7s" path="M104,180 L196,140"/>
           </circle>
           <circle r="3" fill="#22d3ee" filter="url(#dg-glow)">
             <animateMotion dur="2.2s" repeatCount="indefinite" begin="0.3s" path="M284,140 L376,70"/>
@@ -266,20 +261,15 @@
           </circle>
 
           <!-- ══ LEFT NODES (cx=68, w=72, h=46) ══ -->
-          <!-- Node 1 · cy=70 → y=47..93 -->
-          <rect x="32" y="47" width="72" height="46" rx="10" fill="#111827" stroke="rgba(16,185,129,0.28)" stroke-width="1"/>
-          <text x="68" y="67" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7.5" fill="#475569" letter-spacing="0.06em">SCO</text>
-          <text x="68" y="83" text-anchor="middle" font-family="'Inter',sans-serif" font-size="9.5" font-weight="600" fill="#94a3b8">AJ&amp;K STP</text>
+          <!-- Node 1 · cy=100 → y=77..123 -->
+          <rect x="32" y="77" width="72" height="46" rx="10" fill="#111827" stroke="rgba(16,185,129,0.28)" stroke-width="1"/>
+          <text x="68" y="97" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7.5" fill="#475569" letter-spacing="0.06em">SCO</text>
+          <text x="68" y="113" text-anchor="middle" font-family="'Inter',sans-serif" font-size="9.5" font-weight="600" fill="#94a3b8">STPs</text>
 
-          <!-- Node 2 · cy=140 → y=117..163 -->
-          <rect x="32" y="117" width="72" height="46" rx="10" fill="#111827" stroke="rgba(16,185,129,0.22)" stroke-width="1"/>
-          <text x="68" y="137" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7.5" fill="#475569" letter-spacing="0.06em">SCO</text>
-          <text x="68" y="153" text-anchor="middle" font-family="'Inter',sans-serif" font-size="9.5" font-weight="600" fill="#94a3b8">GB STP</text>
-
-          <!-- Node 3 · cy=210 → y=187..233 -->
-          <rect x="32" y="187" width="72" height="46" rx="10" fill="#111827" stroke="rgba(16,185,129,0.16)" stroke-width="1"/>
-          <text x="68" y="207" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7.5" fill="#475569" letter-spacing="0.06em">SCO</text>
-          <text x="68" y="223" text-anchor="middle" font-family="'Inter',sans-serif" font-size="9.5" font-weight="600" fill="#94a3b8">Network</text>
+          <!-- Node 2 · cy=180 → y=157..203 -->
+          <rect x="32" y="157" width="72" height="46" rx="10" fill="#111827" stroke="rgba(16,185,129,0.22)" stroke-width="1"/>
+          <text x="68" y="177" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7.5" fill="#475569" letter-spacing="0.06em">SCO</text>
+          <text x="68" y="193" text-anchor="middle" font-family="'Inter',sans-serif" font-size="9.5" font-weight="600" fill="#94a3b8">FLHs</text>
 
           <!-- ══ HUB (cx=240, cy=140, w=88, h=68) ══ -->
           <rect x="196" y="106" width="88" height="68" rx="14" fill="#0a101e" stroke="rgba(16,185,129,0.45)" stroke-width="1.5"/>
@@ -613,49 +603,11 @@
         <span class="label">Coverage</span>
         <h2 class="section-title" id="loc-title">Rooted in the<br>regions that need it most.</h2>
         <p class="section-sub">LinkWrks operates within SCO Software Technology Parks across Azad Jammu &amp; Kashmir and Gilgit-Baltistan — turning high-speed connectivity into economic opportunity.</p>
-        <div class="map__cities">
-          <div class="map__city">
-            <span class="map__city-dot"></span>
-            <div>
-              <div class="map__city-name">Muzaffarabad</div>
-              <div class="map__city-region">AJK Capital Hub</div>
-            </div>
-          </div>
-          <div class="map__city">
-            <span class="map__city-dot"></span>
-            <div>
-              <div class="map__city-name">Rawalakot</div>
-              <div class="map__city-region">Poonch Division</div>
-            </div>
-          </div>
-          <div class="map__city">
-            <span class="map__city-dot"></span>
-            <div>
-              <div class="map__city-name">Gilgit</div>
-              <div class="map__city-region">GB Headquarters</div>
-            </div>
-          </div>
-          <div class="map__city">
-            <span class="map__city-dot"></span>
-            <div>
-              <div class="map__city-name">Mirpur</div>
-              <div class="map__city-region">Southern AJK</div>
-            </div>
-          </div>
-          <div class="map__city">
-            <span class="map__city-dot" style="opacity:0.4;box-shadow:none;background:var(--clr-text-subtle)"></span>
-            <div>
-              <div class="map__city-name" style="color:var(--clr-text-muted)">Skardu</div>
-              <div class="map__city-region">Coming Soon</div>
-            </div>
-          </div>
-          <div class="map__city">
-            <span class="map__city-dot" style="opacity:0.4;box-shadow:none;background:var(--clr-text-subtle)"></span>
-            <div>
-              <div class="map__city-name" style="color:var(--clr-text-muted)">Hunza</div>
-              <div class="map__city-region">Coming Soon</div>
-            </div>
-          </div>
+        <div style="margin-top: var(--sp-8);">
+          <a href="/stps.html" class="btn btn--outline" id="explore-stps-btn">
+            Explore STPs
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
         </div>
       </div>
 
