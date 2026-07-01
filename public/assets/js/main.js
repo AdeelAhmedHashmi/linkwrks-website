@@ -235,6 +235,191 @@ function initVisionCarousel() {
   startAutoAdvance();
 }
 
+/* ── Workspace Image Carousels ────────────────────────────── */
+
+function initWorkspaceCarousels() {
+  const galleries = document.querySelectorAll('.stp-card__gallery');
+  if (!galleries.length) return;
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const slideLabels = ['Exterior view', 'Interior workspace', 'Inauguration'];
+
+  galleries.forEach((gallery) => {
+    if (gallery.querySelector('[data-stp-carousel]')) return;
+
+    const images = Array.from(gallery.querySelectorAll('img'));
+    if (!images.length) return;
+
+    const card = gallery.closest('.stp-card');
+    const cardName = card?.querySelector('.stp-card__name')?.textContent.trim() || 'Workspace';
+
+    const carousel = document.createElement('div');
+    carousel.className = 'stp-carousel';
+    carousel.dataset.stpCarousel = '';
+    carousel.setAttribute('role', 'region');
+    carousel.setAttribute('aria-roledescription', 'carousel');
+    carousel.setAttribute('aria-label', `${cardName} image carousel`);
+    carousel.tabIndex = 0;
+
+    const viewport = document.createElement('div');
+    viewport.className = 'stp-carousel__viewport';
+
+    const track = document.createElement('div');
+    track.className = 'stp-carousel__track';
+
+    const slides = images.map((image, index) => {
+      const slide = document.createElement('figure');
+      slide.className = 'stp-carousel__slide';
+      slide.setAttribute('aria-hidden', index === 0 ? 'false' : 'true');
+
+      const clone = image.cloneNode(true);
+      clone.loading = image.loading || 'lazy';
+      clone.decoding = 'async';
+
+      const caption = document.createElement('figcaption');
+      caption.className = 'stp-carousel__caption';
+      caption.textContent = slideLabels[index] || image.alt || `${cardName} workspace image`;
+
+      slide.append(clone, caption);
+      track.append(slide);
+      return slide;
+    });
+
+    viewport.append(track);
+
+    const prevButton = createCarouselButton('prev', 'Previous image');
+    const nextButton = createCarouselButton('next', 'Next image');
+
+    const status = document.createElement('span');
+    status.className = 'stp-carousel__status';
+    status.setAttribute('aria-live', 'polite');
+
+    const dots = document.createElement('div');
+    dots.className = 'stp-carousel__dots';
+
+    const dotButtons = slides.map((_, index) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'stp-carousel__dot';
+      dot.setAttribute('aria-label', `Show image ${index + 1} of ${slides.length}`);
+      dot.addEventListener('click', () => {
+        goTo(index);
+        restartAutoAdvance();
+      });
+      dots.append(dot);
+      return dot;
+    });
+
+    carousel.append(viewport, prevButton, nextButton, status, dots);
+    gallery.replaceChildren(carousel);
+
+    let current = 0;
+    let autoTimer = null;
+    let touchStartX = 0;
+    const autoDelay = 7000;
+
+    function update() {
+      track.style.transform = `translateX(-${current * 100}%)`;
+      status.textContent = `${current + 1} / ${slides.length}`;
+
+      slides.forEach((slide, index) => {
+        slide.setAttribute('aria-hidden', index === current ? 'false' : 'true');
+      });
+
+      dotButtons.forEach((dot, index) => {
+        const isActive = index === current;
+        dot.classList.toggle('is-active', isActive);
+        dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+      });
+    }
+
+    function goTo(index) {
+      current = (index + slides.length) % slides.length;
+      update();
+    }
+
+    function nextSlide() {
+      goTo(current + 1);
+    }
+
+    function prevSlide() {
+      goTo(current - 1);
+    }
+
+    function stopAutoAdvance() {
+      if (!autoTimer) return;
+      clearInterval(autoTimer);
+      autoTimer = null;
+    }
+
+    function startAutoAdvance() {
+      if (prefersReducedMotion || slides.length < 2) return;
+      stopAutoAdvance();
+      autoTimer = setInterval(nextSlide, autoDelay);
+    }
+
+    function restartAutoAdvance() {
+      stopAutoAdvance();
+      startAutoAdvance();
+    }
+
+    prevButton.addEventListener('click', () => {
+      prevSlide();
+      restartAutoAdvance();
+    });
+
+    nextButton.addEventListener('click', () => {
+      nextSlide();
+      restartAutoAdvance();
+    });
+
+    carousel.addEventListener('mouseenter', stopAutoAdvance);
+    carousel.addEventListener('mouseleave', startAutoAdvance);
+    carousel.addEventListener('focusin', stopAutoAdvance);
+    carousel.addEventListener('focusout', startAutoAdvance);
+
+    carousel.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        prevSlide();
+        restartAutoAdvance();
+      }
+
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        nextSlide();
+        restartAutoAdvance();
+      }
+    });
+
+    carousel.addEventListener('touchstart', (event) => {
+      touchStartX = event.changedTouches[0].screenX;
+    }, { passive: true });
+
+    carousel.addEventListener('touchend', (event) => {
+      const touchEndX = event.changedTouches[0].screenX;
+      const distance = touchStartX - touchEndX;
+      if (Math.abs(distance) < 48) return;
+      distance > 0 ? nextSlide() : prevSlide();
+      restartAutoAdvance();
+    }, { passive: true });
+
+    update();
+    startAutoAdvance();
+  });
+
+  function createCarouselButton(direction, label) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = `stp-carousel__control stp-carousel__control--${direction}`;
+    button.setAttribute('aria-label', label);
+    button.innerHTML = direction === 'prev'
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+    return button;
+  }
+}
+
 /* ── Init ────────────────────────────────────────────────── */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -243,4 +428,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveal();
   initCounters();
   initVisionCarousel();
+  initWorkspaceCarousels();
 });
