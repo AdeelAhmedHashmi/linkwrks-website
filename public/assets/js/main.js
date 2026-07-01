@@ -6,6 +6,8 @@
 
 function initNavbar() {
   const navbar = document.getElementById('navbar');
+  const hamburger = document.getElementById('hamburger');
+  const nav = document.querySelector('.navbar__nav');
   if (!navbar) return;
 
   window.addEventListener('scroll', () => {
@@ -14,6 +16,24 @@ function initNavbar() {
 
   // trigger on load
   navbar.classList.toggle('is-scrolled', window.scrollY > 20);
+
+  if (hamburger && nav) {
+    hamburger.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('is-open');
+      hamburger.classList.toggle('is-active', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    nav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('is-open');
+        hamburger.classList.remove('is-active');
+        hamburger.setAttribute('aria-expanded', false);
+        document.body.style.overflow = '';
+      });
+    });
+  }
 
   // Active section links
   const navLinks = document.querySelectorAll('.navbar__link[href^="#"]');
