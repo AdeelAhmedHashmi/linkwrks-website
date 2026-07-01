@@ -1473,7 +1473,7 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   padding-block: var(--sp-4);
-  border-bottom: 1px solid var(--clr-border);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03); /* Extremely dull border */
 }
 
 .filter-chips__scroll {
@@ -1492,7 +1492,7 @@
   padding: var(--sp-2) var(--sp-4);
   border-radius: 100px;
   background: var(--clr-surface-2);
-  border: 1px solid var(--clr-border);
+  border: 1px solid rgba(255, 255, 255, 0.05); /* Very dull border */
   color: var(--clr-text-muted);
   font-size: var(--text-sm);
   font-weight: var(--fw-medium);
@@ -1514,19 +1514,19 @@
 /* ── Workspaces Page Layout ────────────────────────────────── */
 
 .workspace-section {
-  padding-block: var(--sp-10); /* Reduced from 16 to 10 */
-  border-bottom: 1px solid var(--clr-border);
+  padding-block: var(--sp-12); /* Perfect vertical rhythm between regions */
+  /* border-bottom removed to avoid harsh lines */
 }
 
 .workspace-section--alt {
-  background: var(--clr-surface);
+  background: transparent; /* Removed the alternating background */
 }
 
 .workspace-section__header {
   display: flex;
   align-items: center;
   gap: var(--sp-4);
-  margin-bottom: var(--sp-6); /* Reduced from 12 to 6 */
+  margin-bottom: var(--sp-8); /* Space below the region header */
 }
 
 .workspace-section__title {
@@ -1539,12 +1539,12 @@
 .stp-list {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-8); /* Reduced from 16 to 8 */
-  margin-bottom: var(--sp-8);
+  gap: var(--sp-12); /* Generous spacing between distinct STPs */
+  margin-bottom: var(--sp-12); /* Space before FLHs */
 }
 
 .stp-card {
-  margin-top: var(--sp-4);
+  /* margin-top removed as gap handles it */
 }
 
 .stp-card__name {
@@ -1559,7 +1559,7 @@
   gap: var(--sp-2);
   color: var(--clr-text-muted);
   font-size: var(--text-sm);
-  margin-bottom: var(--sp-4); /* Reduced from 6 to 4 */
+  margin-bottom: var(--sp-5); 
 }
 
 .stp-card__location svg {
@@ -1572,9 +1572,9 @@
   font-size: var(--text-xl);
   font-weight: var(--fw-semibold);
   color: var(--clr-text);
-  margin-bottom: var(--sp-4); /* Reduced from 6 to 4 */
-  border-top: 1px solid var(--clr-border-mid);
-  padding-top: var(--sp-6); /* Reduced from 8 to 6 */
+  margin-bottom: var(--sp-6);
+  border-top: 1px solid rgba(255, 255, 255, 0.04); /* Extremely dull and subtle divider */
+  padding-top: var(--sp-8);
 }
 
 .flh-grid {
@@ -1584,8 +1584,8 @@
 }
 
 .flh-card {
-  background: var(--clr-surface-2);
-  border: 1px solid var(--clr-border);
+  background: rgba(255, 255, 255, 0.02); /* More subtle background */
+  border: 1px solid rgba(255, 255, 255, 0.04); /* Very dull border */
   border-radius: var(--radius-lg);
   padding: var(--sp-4);
   display: flex;
@@ -1595,8 +1595,8 @@
 }
 
 .flh-card:hover {
-  background: var(--clr-surface-3);
-  border-color: rgba(255,255,255,0.1);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255,255,255,0.08);
   transform: translateY(-2px);
 }
 
