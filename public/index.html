@@ -139,7 +139,8 @@
   </div>
 </div>
 
-<!-- ── SCO Collaboration ─────────────────────────────────────── -->
+<!-- 
+<!~~ ── SCO Collaboration ─────────────────────────────────────── ~~>
 <section class="sco-section section" id="sco-collaboration" aria-labelledby="sco-title">
   <div class="sco-section__bg" aria-hidden="true">
     <div class="sco-section__glow"></div>
@@ -147,7 +148,7 @@
   <div class="container">
     <div class="sco__inner">
 
-      <!-- Left: copy -->
+      <!~~ Left: copy ~~>
       <div class="sco__content reveal">
         <div class="sco__eyebrow">
           <span class="sco-badge">
@@ -184,9 +185,9 @@
         </ul>
       </div>
 
-      <!-- Right: connection diagram -->
+      <!~~ Right: connection diagram ~~>
       <div class="sco__visual-wrap reveal reveal--delay-2" aria-hidden="true">
-        <!--
+        <!~~
           Layout grid (viewBox 480 × 280):
           Left col  centre x = 68   (node w=72, so x=32..104)
           Hub       centre x = 240  (node w=88, so x=196..284)
@@ -204,7 +205,7 @@
             → left edge of hub (x=196)
           Lines from right edge of hub (x=284)
             → left edge of right nodes (x=376)
-        -->
+        ~~>
         <svg class="sco__diagram" viewBox="0 0 480 280" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="dg-line" x1="0" y1="0" x2="1" y2="0">
@@ -226,24 +227,24 @@
             </filter>
           </defs>
 
-          <!-- Central ambient glow -->
+          <!~~ Central ambient glow ~~>
           <ellipse cx="240" cy="140" rx="80" ry="52" fill="url(#dg-hub)" opacity="0.05" filter="url(#dg-softglow)"/>
 
-          <!-- ── Lines: left nodes → hub ── -->
-          <!-- top:    (104,100) → (196,140) -->
+          <!~~ ── Lines: left nodes → hub ── ~~>
+          <!~~ top:    (104,100) → (196,140) ~~>
           <line x1="104" y1="100" x2="196" y2="140" stroke="url(#dg-line)" stroke-width="1.5" stroke-dasharray="5 3.5" opacity="0.75"/>
-          <!-- bot:    (104,180) → (196,140) -->
+          <!~~ bot:    (104,180) → (196,140) ~~>
           <line x1="104" y1="180" x2="196" y2="140" stroke="url(#dg-line)" stroke-width="1.5" stroke-dasharray="5 3.5" opacity="0.75"/>
 
-          <!-- ── Lines: hub → right nodes ── -->
-          <!-- top:    (284,140) → (376,70)  -->
+          <!~~ ── Lines: hub → right nodes ── ~~>
+          <!~~ top:    (284,140) → (376,70)  ~~>
           <line x1="284" y1="140" x2="376" y2="70"  stroke="url(#dg-line)" stroke-width="1.5" stroke-dasharray="5 3.5" opacity="0.75"/>
-          <!-- mid:    (284,140) → (376,140) -->
+          <!~~ mid:    (284,140) → (376,140) ~~>
           <line x1="284" y1="140" x2="376" y2="140" stroke="url(#dg-line)" stroke-width="1.5" stroke-dasharray="5 3.5" opacity="0.75"/>
-          <!-- bot:    (284,140) → (376,210) -->
+          <!~~ bot:    (284,140) → (376,210) ~~>
           <line x1="284" y1="140" x2="376" y2="210" stroke="url(#dg-line)" stroke-width="1.5" stroke-dasharray="5 3.5" opacity="0.75"/>
 
-          <!-- ── Animated dots ── -->
+          <!~~ ── Animated dots ── ~~>
           <circle r="3" fill="#10b981" filter="url(#dg-glow)">
             <animateMotion dur="2.4s" repeatCount="indefinite"            path="M104,100 L196,140"/>
           </circle>
@@ -260,48 +261,48 @@
             <animateMotion dur="2.8s" repeatCount="indefinite" begin="1.5s" path="M284,140 L376,210"/>
           </circle>
 
-          <!-- ══ LEFT NODES (cx=68, w=72, h=46) ══ -->
-          <!-- Node 1 · cy=100 → y=77..123 -->
+          <!~~ ══ LEFT NODES (cx=68, w=72, h=46) ══ ~~>
+          <!~~ Node 1 · cy=100 → y=77..123 ~~>
           <rect x="32" y="77" width="72" height="46" rx="10" fill="#111827" stroke="rgba(16,185,129,0.28)" stroke-width="1"/>
           <text x="68" y="97" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7.5" fill="#475569" letter-spacing="0.06em">SCO</text>
           <text x="68" y="113" text-anchor="middle" font-family="'Inter',sans-serif" font-size="9.5" font-weight="600" fill="#94a3b8">STPs</text>
 
-          <!-- Node 2 · cy=180 → y=157..203 -->
+          <!~~ Node 2 · cy=180 → y=157..203 ~~>
           <rect x="32" y="157" width="72" height="46" rx="10" fill="#111827" stroke="rgba(16,185,129,0.22)" stroke-width="1"/>
           <text x="68" y="177" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7.5" fill="#475569" letter-spacing="0.06em">SCO</text>
           <text x="68" y="193" text-anchor="middle" font-family="'Inter',sans-serif" font-size="9.5" font-weight="600" fill="#94a3b8">FLHs</text>
 
-          <!-- ══ HUB (cx=240, cy=140, w=88, h=68) ══ -->
+          <!~~ ══ HUB (cx=240, cy=140, w=88, h=68) ══ ~~>
           <rect x="196" y="106" width="88" height="68" rx="14" fill="#0a101e" stroke="rgba(16,185,129,0.45)" stroke-width="1.5"/>
           <rect x="197" y="107" width="86" height="66" rx="13" fill="url(#dg-hub)" opacity="0.05"/>
-          <!-- Single-line "linkwrks": "link" in white, "wrks" in emerald, same baseline -->
+          <!~~ Single-line "linkwrks": "link" in white, "wrks" in emerald, same baseline ~~>
           <text x="240" y="136" text-anchor="middle" font-family="'Inter',sans-serif" font-size="13" font-weight="700" fill="#f1f5f9" letter-spacing="-0.03em">link<tspan fill="#34d399">wrks</tspan></text>
           <text x="240" y="154" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7" fill="#334155" letter-spacing="0.1em">PLATFORM</text>
 
-          <!-- ══ RIGHT NODES (cx=412, w=72, h=46) ══ -->
-          <!-- Node 1 · cy=70 → y=47..93 -->
+          <!~~ ══ RIGHT NODES (cx=412, w=72, h=46) ══ ~~>
+          <!~~ Node 1 · cy=70 → y=47..93 ~~>
           <rect x="376" y="47" width="72" height="46" rx="10" fill="#111827" stroke="rgba(34,211,238,0.22)" stroke-width="1"/>
-          <!-- Globe icon (SVG path, centred at 412,63) -->
+          <!~~ Globe icon (SVG path, centred at 412,63) ~~>
           <circle cx="412" cy="63" r="7" stroke="#22d3ee" stroke-width="1.2" stroke-opacity="0.7"/>
           <ellipse cx="412" cy="63" rx="3.5" ry="7" stroke="#22d3ee" stroke-width="1.1" stroke-opacity="0.5"/>
           <line x1="405" y1="63" x2="419" y2="63" stroke="#22d3ee" stroke-width="1.1" stroke-opacity="0.5"/>
           <text x="412" y="83" text-anchor="middle" font-family="'Inter',sans-serif" font-size="9.5" font-weight="600" fill="#94a3b8">Global</text>
 
-          <!-- Node 2 · cy=140 → y=117..163 -->
+          <!~~ Node 2 · cy=140 → y=117..163 ~~>
           <rect x="376" y="117" width="72" height="46" rx="10" fill="#111827" stroke="rgba(34,211,238,0.17)" stroke-width="1"/>
-          <!-- Briefcase icon centred at 412,133 -->
+          <!~~ Briefcase icon centred at 412,133 ~~>
           <rect x="405" y="129" width="14" height="10" rx="2" stroke="#22d3ee" stroke-width="1.2" stroke-opacity="0.7"/>
           <path d="M409 129v-2a1.5 1.5 0 0 1 3 0v2" stroke="#22d3ee" stroke-width="1.1" stroke-opacity="0.6" stroke-linecap="round"/>
           <line x1="405" y1="134" x2="419" y2="134" stroke="#22d3ee" stroke-width="1" stroke-opacity="0.4"/>
           <text x="412" y="153" text-anchor="middle" font-family="'Inter',sans-serif" font-size="9.5" font-weight="600" fill="#94a3b8">Clients</text>
 
-          <!-- Node 3 · cy=210 → y=187..233 -->
+          <!~~ Node 3 · cy=210 → y=187..233 ~~>
           <rect x="376" y="187" width="72" height="46" rx="10" fill="#111827" stroke="rgba(34,211,238,0.13)" stroke-width="1"/>
-          <!-- Lightning bolt centred at 412,203 -->
+          <!~~ Lightning bolt centred at 412,203 ~~>
           <path d="M414 196l-5 8h4l-2 7 6-9h-4l1-6z" stroke="#22d3ee" stroke-width="1.2" stroke-opacity="0.7" stroke-linejoin="round"/>
           <text x="412" y="223" text-anchor="middle" font-family="'Inter',sans-serif" font-size="9.5" font-weight="600" fill="#94a3b8">Remote</text>
 
-          <!-- ── Bottom labels ── -->
+          <!~~ ── Bottom labels ── ~~>
           <text x="68"  y="252" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7" fill="#1e293b" letter-spacing="0.08em">SCO VERIFIED</text>
           <text x="240" y="252" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7" fill="#1e293b" letter-spacing="0.08em">MARKETPLACE</text>
           <text x="412" y="252" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7" fill="#1e293b" letter-spacing="0.08em">WORLDWIDE</text>
@@ -311,6 +312,7 @@
     </div>
   </div>
 </section>
+-->
 
 <!-- ── Vision of SCO — Carousel ────────────────────────────── -->
 <section class="vision-carousel section" id="sco-vision" aria-labelledby="vision-title">
