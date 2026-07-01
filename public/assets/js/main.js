@@ -5,9 +5,7 @@
 /* ── Navbar ─────────────────────────────────────────────── */
 
 function initNavbar() {
-  const navbar    = document.getElementById('navbar');
-  const hamburger = document.getElementById('hamburger');
-  const mobileMenu = document.getElementById('mobile-menu');
+  const navbar = document.getElementById('navbar');
   if (!navbar) return;
 
   window.addEventListener('scroll', () => {
@@ -16,30 +14,6 @@ function initNavbar() {
 
   // trigger on load
   navbar.classList.toggle('is-scrolled', window.scrollY > 20);
-
-  if (hamburger && mobileMenu) {
-    hamburger.addEventListener('click', () => {
-      const isOpen = mobileMenu.classList.toggle('is-open');
-      hamburger.classList.toggle('is-active', isOpen);
-      hamburger.setAttribute('aria-expanded', isOpen);
-      document.body.style.overflow = isOpen ? 'hidden' : '';
-    });
-
-    mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', closeMobile);
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!navbar.contains(e.target) && mobileMenu.classList.contains('is-open')) closeMobile();
-    });
-  }
-
-  function closeMobile() {
-    mobileMenu.classList.remove('is-open');
-    hamburger.classList.remove('is-active');
-    hamburger.setAttribute('aria-expanded', false);
-    document.body.style.overflow = '';
-  }
 
   // Active section links
   const navLinks = document.querySelectorAll('.navbar__link[href^="#"]');
