@@ -128,28 +128,28 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 5px;
-  width: 36px;
-  height: 36px;
-  padding: 6px;
+  align-items: center;
+  gap: 4px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
   background: none;
   border: none;
   cursor: pointer;
+}
+
+.navbar__hamburger-line {
+  width: 16px;
+  height: 1.5px;
+  background: var(--clr-text-muted);
+  border-radius: 2px;
+  transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base);
 }
 
 @media (min-width: 768px) {
   .navbar__hamburger {
     display: none;
   }
-}
-
-.navbar__hamburger-line {
-  display: block;
-  width: 100%;
-  height: 1.5px;
-  background: var(--clr-text-muted);
-  border-radius: 2px;
-  transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base);
 }
 
 .navbar__hamburger.is-active .navbar__hamburger-line:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
@@ -516,8 +516,16 @@
 
 @media (max-width: 767px) {
   .navbar__actions .btn {
-    padding: 0.5rem var(--sp-4);
-    font-size: var(--text-xs);
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--clr-text-muted);
+    min-width: 32px;
+    justify-content: center;
+  }
+  .navbar__actions .btn svg {
+    width: 16px;
+    height: 16px;
   }
 }
 

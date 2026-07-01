@@ -236,7 +236,7 @@ function initWorkspaceCarousels() {
   if (!galleries.length) return;
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const slideLabels = ['Exterior view', 'Interior workspace', 'Inauguration'];
+  const slideLabels = ['Exterior view', 'Inauguration', 'Interior workspace'];
 
   galleries.forEach((gallery) => {
     if (gallery.querySelector('[data-stp-carousel]')) return;
