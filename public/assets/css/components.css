@@ -228,6 +228,17 @@
   border-color: var(--clr-emerald-500);
 }
 
+.btn--text {
+  background: transparent;
+  border-color: transparent;
+  color: var(--clr-emerald-400);
+  padding: 0;
+}
+
+.btn--text:hover {
+  color: var(--clr-emerald-300);
+}
+
 .btn--lg {
   font-size: var(--text-base);
   padding: 0.875rem var(--sp-8);

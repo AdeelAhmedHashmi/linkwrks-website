@@ -11,12 +11,7 @@
   padding-top: var(--nav-height);
 }
 
-@media (max-width: 767px) {
-  .docs-page .navbar__actions,
-  .docs-page .navbar__hamburger {
-    display: none;
-  }
-}
+
 
 @media (min-width: 1024px) {
   .docs-layout {

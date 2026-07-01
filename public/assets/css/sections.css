@@ -1601,15 +1601,7 @@
 }
 
 .flh-card__icon {
-  flex-shrink: 0;
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-md);
-  background: rgba(16, 185, 129, 0.1);
-  color: var(--clr-emerald-400);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: none;
 }
 
 .flh-card__name {
@@ -1771,8 +1763,7 @@
   overflow: hidden;
   border: 1px solid var(--clr-border);
   border-radius: var(--radius-md);
-  background: rgba(10, 16, 30, 0.86);
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.22);
+  background: var(--clr-surface);
 }
 
 .stp-card:last-of-type {
@@ -1990,7 +1981,6 @@
 }
 
 .flh-card {
-  min-height: 92px;
   padding: var(--sp-4);
   border-color: var(--clr-border);
   border-radius: var(--radius-md);
