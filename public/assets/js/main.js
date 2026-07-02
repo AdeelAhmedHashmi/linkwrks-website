@@ -267,7 +267,8 @@ function initWorkspaceCarousels() {
       slide.setAttribute('aria-hidden', index === 0 ? 'false' : 'true');
 
       const clone = image.cloneNode(true);
-      clone.loading = image.loading || 'lazy';
+      clone.loading = index === 0 ? 'eager' : (image.loading || 'lazy');
+      if (index === 0) clone.fetchPriority = 'high';
       clone.decoding = 'async';
 
       const caption = document.createElement('figcaption');
