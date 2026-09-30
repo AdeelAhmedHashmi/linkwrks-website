@@ -2,7 +2,7 @@
  * LinkWrks — Main JS v2
  */
 
-/* ── Navbar ─────────────────────────────────────────────── */
+/* ── Navbar ─────────────────────────────────────────────────── */
 
 function initNavbar() {
   const navbar = document.getElementById('navbar');
@@ -55,7 +55,7 @@ function initNavbar() {
   }
 }
 
-/* ── Scroll Reveal ───────────────────────────────────────── */
+/* ── Scroll Reveal ───────────────────────────────────────────── */
 
 function initScrollReveal() {
   const els = document.querySelectorAll('.reveal');
@@ -73,7 +73,7 @@ function initScrollReveal() {
   els.forEach(el => io.observe(el));
 }
 
-/* ── Smooth Scroll ───────────────────────────────────────── */
+/* ── Smooth Scroll ───────────────────────────────────────────── */
 
 function initSmoothScroll() {
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -89,7 +89,7 @@ function initSmoothScroll() {
   });
 }
 
-/* ── Counters ────────────────────────────────────────────── */
+/* ── Counters ────────────────────────────────────────────────── */
 
 function animateCounter(el) {
   const target   = parseFloat(el.dataset.target);
@@ -126,7 +126,7 @@ function initCounters() {
   counters.forEach(c => io.observe(c));
 }
 
-/* ── Vision Carousel ─────────────────────────────────────── */
+/* ── Vision Carousel ─────────────────────────────────────────── */
 
 function initVisionCarousel() {
   const track = document.getElementById('vision-carousel-track');
@@ -229,7 +229,7 @@ function initVisionCarousel() {
   startAutoAdvance();
 }
 
-/* ── Workspace Image Carousels ────────────────────────────── */
+/* ── Workspace Image Carousels ────────────────────────────────── */
 
 function initWorkspaceCarousels() {
   const galleries = document.querySelectorAll('.stp-card__gallery');
@@ -238,7 +238,7 @@ function initWorkspaceCarousels() {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const slideLabels = ['Exterior view', 'Inauguration', 'Interior workspace'];
 
-  galleries.forEach((gallery) => {
+  galleries.forEach((gallery, cardIndex) => {
     if (gallery.querySelector('[data-stp-carousel]')) return;
 
     const images = Array.from(gallery.querySelectorAll('img'));
@@ -267,9 +267,16 @@ function initWorkspaceCarousels() {
       slide.setAttribute('aria-hidden', index === 0 ? 'false' : 'true');
 
       const clone = image.cloneNode(true);
-      clone.loading = index === 0 ? 'eager' : (image.loading || 'lazy');
-      if (index === 0) clone.fetchPriority = 'high';
+      const isLead = cardIndex === 0 && index === 0;
+      clone.loading = isLead ? 'eager' : 'lazy';
+      if (isLead) {
+        clone.fetchPriority = 'high';
+      } else {
+        clone.removeAttribute('fetchpriority');
+      }
       clone.decoding = 'async';
+      if (!clone.getAttribute('width')) clone.setAttribute('width', '1440');
+      if (!clone.getAttribute('height')) clone.setAttribute('height', '810');
 
       const caption = document.createElement('figcaption');
       caption.className = 'stp-carousel__caption';
@@ -312,6 +319,7 @@ function initWorkspaceCarousels() {
     let autoTimer = null;
     let touchStartX = 0;
     const autoDelay = 7000;
+    let isIntersecting = false;
 
     function update() {
       track.style.transform = `translateX(-${current * 100}%)`;
@@ -348,7 +356,7 @@ function initWorkspaceCarousels() {
     }
 
     function startAutoAdvance() {
-      if (prefersReducedMotion || slides.length < 2) return;
+      if (prefersReducedMotion || slides.length < 2 || !isIntersecting) return;
       stopAutoAdvance();
       autoTimer = setInterval(nextSlide, autoDelay);
     }
@@ -399,8 +407,24 @@ function initWorkspaceCarousels() {
       restartAutoAdvance();
     }, { passive: true });
 
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          isIntersecting = entry.isIntersecting;
+          if (isIntersecting) {
+            startAutoAdvance();
+          } else {
+            stopAutoAdvance();
+          }
+        });
+      }, { threshold: 0.15 });
+      io.observe(carousel);
+    } else {
+      isIntersecting = true;
+      startAutoAdvance();
+    }
+
     update();
-    startAutoAdvance();
   });
 
   function createCarouselButton(direction, label) {
@@ -409,13 +433,13 @@ function initWorkspaceCarousels() {
     button.className = `stp-carousel__control stp-carousel__control--${direction}`;
     button.setAttribute('aria-label', label);
     button.innerHTML = direction === 'prev'
-      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>'
-      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+      ? '<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\"/></svg>'
+      : '<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg>';
     return button;
   }
 }
 
-/* ── Init ────────────────────────────────────────────────── */
+/* ── Init ────────────────────────────────────────────────────── */
 
 document.addEventListener('DOMContentLoaded', () => {
   initNavbar();

@@ -7,9 +7,20 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
 
-# Do not mark assets immutable because this site reuses the same filenames
+# Cache static images with 1-day browser cache + 7-day stale-while-revalidate
+# Build script adds ?v= timestamp to bust cache upon deploy
+/assets/images/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Do not mark CSS/JS assets immutable because this site reuses the same filenames
 # between deploys. Without fingerprinted filenames, long immutable caching
 # keeps old CSS/JS on the production aliases even after a new Pages deploy.
+/assets/css/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/js/*
+  Cache-Control: public, max-age=0, must-revalidate
+
 /assets/*
   Cache-Control: public, max-age=0, must-revalidate
 
